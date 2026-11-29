@@ -8,6 +8,18 @@ We examine changes in recorded opioid shipments and unintentional drug overdose 
 - **Washington** is the second case study. Washington's estimates and figures are pending for the joint report.
 - **Team report** is in draft. The current draft includes the Florida findings and provides a place for the Washington analysis and cross-state interpretation.
 
+## Compare alternative control rankings
+
+Run from the repository root after installing the analysis dependencies:
+
+```bash
+python src/compare_control_screens.py --output outputs/control_screen_trial
+```
+
+This exploratory run compares Florida (2006–2009 pre-policy) and Washington state (2006–2011 pre-policy) using the PR #8 candidate screen. It writes separate rankings and pre-policy gap plots for each state. It compares the original 40% shipment trend / 40% D1 trend / 20% state context score with two alternatives: adding log pre-policy state population at the original weights, and raising the augmented context weight to 50% (25% for each outcome trend). The rankings are candidate screens for further review.
+
+Use `--coverage-context /path/to/state_year_context.parquet` with the PR #7 context file to include minimum observed pre-policy physician population coverage in the ranking tables. Coverage is diagnostic and does not change the scores. The gap plots center each treated-minus-control series on its 2006 value.
+
 ## Reproduce the Florida analysis
 
 From the repository root, create a virtual environment, install the dependencies, run the tests, and run the [analysis script](src/analyze_policy.py). The analysis reads the checked-in Parquet files described below.
