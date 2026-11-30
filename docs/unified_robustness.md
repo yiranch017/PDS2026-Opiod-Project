@@ -56,6 +56,8 @@ For shipments, the flagged-county-year exclusion drops observations flagged for 
 
 The mortality bounds allow 0–9 deaths only where an absent D1 count has an upstream bound. Explicitly missing counts, counties without source rows for that year, and noncomparable geographies remain outside the sensitivity sample. The resulting range represents assumptions about missing counts on that support. Washington's range spans zero, while Florida's remains negative. The solid ranges in the figures show control-omission variation. The dotted ranges show conditional missing-count bounds.
 
+The [mortality missingness audit](mortality_missingness_audit.md) shows annual population coverage for each treated and comparison state, verifies that both endpoints use the same county-years, and documents the raw-data replay.
+
 ![Florida and Washington mortality estimates with control-omission ranges and conditional bounds](../outputs/cross_state_analysis/mortality_robustness.png)
 
 ## Reproduction

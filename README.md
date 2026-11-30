@@ -40,6 +40,8 @@ python -m unittest discover -s tests -v
 
 The command recomputes the four state-outcome comparisons and all checks from the prepared county and state inputs. It writes the [robustness matrix](outputs/cross_state_analysis/robustness_matrix.csv), detailed specifications, common horizons, placebo windows, event-time gaps, and separate figures for shipments and mortality. Pass `--inputs` to use a different prepared input directory and `--output` to generate the files separately. See the [robustness report](docs/unified_robustness.md) for the evidence and interpretation.
 
+Run `python src/audit_mortality_missingness.py` to check annual population coverage and independently reconcile the mortality estimates and conditional bounds. The [mortality missingness audit](docs/mortality_missingness_audit.md) includes commands to replay the analysis from the course mortality archive.
+
 ## Compare alternative control rankings
 
 Run from the repository root after installing the analysis dependencies:
