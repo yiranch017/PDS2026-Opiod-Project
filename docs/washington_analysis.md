@@ -77,6 +77,8 @@ Adding population at the original weights did not change Washington's three sele
 
 Therefore, alternative control selection does not clearly resolve the parallel-trends concern.
 
+South Carolina adopted naloxone access in 2015, while Maine and Utah adopted naloxone access laws in 2014. These changes occurred during Washington's 2013–2015 post-policy comparison period and could influence overdose mortality trends in the comparison states. The estimated DiD therefore cannot isolate Washington's prescribing rules from these concurrent policies.
+
 ## Reproducing the Analysis
 
 From the repository root, with the prepared county-panel, policy, context, and drug-shipment inputs available, run:
