@@ -1,0 +1,127 @@
+"""Compare pre-policy gaps and counterfactual trend sensitivity in both state studies."""
+
+import argparse
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+from analyze_policy import (
+    ELIGIBILITY, comparison, contrasts, fit_gap_trend, read_inputs, select_controls, state_rates,
+)
+from compare_state_results import CONTROL_COUNT, EXCLUDE, STUDIES, UNITS, control_columns, read_results
+
+
+def gap_diagnostics(pre_gap, intervention):
+    """Fit the pre-policy gap and measure deviations in the outcome's original units."""
+    slope, intercept = fit_gap_trend(pre_gap, intervention)
+    fitted = intercept + slope * (pre_gap.index - intervention)
+    return {
+        "pre_gap_slope_per_year": slope,
+        "detrended_gap_rmse": np.sqrt(np.mean((pre_gap - fitted) ** 2)),
+        "pre_gap_change_first_to_last": pre_gap.iloc[-1] - pre_gap.iloc[0],
+        "max_abs_pre_gap_from_last_pre": (pre_gap - pre_gap.iloc[-1]).abs().max(),
+    }, (slope, intercept)
+
+
+def estimate_columns(annual, intervention):
+    estimates = contrasts(annual, intervention)
+    return {
+        "standard_did": estimates["did"],
+        "pretrend_extrapolated_did": estimates["did_after_extrapolating_pre_gap_trend"],
+    }
+
+
+def control_pretrends(table, treated, controls, ranking, intervention, pooled_metrics):
+    """Compare each control alone and measure how omitting it changes the pooled result."""
+    for fips in controls:
+        remaining = [control for control in controls if control != fips]
+        for group, members in [("individual", [fips]), ("leave_one_out", remaining)]:
+            annual = comparison(table, treated, members)
+            metrics, _ = gap_diagnostics(annual.loc[:intervention - 1, "gap"], intervention)
+            yield {
+                "comparison_group": group,
+                "focal_control_fips": fips,
+                "focal_control": ranking.loc[fips, "state_name"],
+                **control_columns(members, ranking),
+                **metrics,
+                "slope_difference_from_pooled": (
+                    metrics["pre_gap_slope_per_year"] - pooled_metrics["pre_gap_slope_per_year"]
+                ),
+                **estimate_columns(annual, intervention),
+            }
+
+
+def event_time_gaps(annual, intervention, trend):
+    """Anchor annual gaps at event year −1 and identify the transition separately."""
+    event_year = annual.index - intervention
+    slope, intercept = trend
+    reference = annual.loc[intervention - 1, "gap"]
+    return annual.assign(
+        event_year=event_year,
+        period=np.select([event_year < 0, event_year == 0], ["pre", "transition"], default="post"),
+        gap_change_vs_last_pre=annual.gap - reference,
+        extrapolated_pre_gap=intercept + slope * event_year,
+    ).reset_index()
+
+
+def summarize(inputs, result_folders):
+    panel, policies, context = read_inputs(inputs)
+    rates = {outcome: state_rates(panel, outcome, panel[flag]) for outcome, flag in ELIGIBILITY.items()}
+    summaries, controls_summary, events = [], [], []
+    for state, (treated, intervention) in STUDIES.items():
+        controls, ranking = select_controls(
+            policies, context, rates, treated, intervention, EXCLUDE, CONTROL_COUNT,
+        )
+        read_results(result_folders[state], intervention, controls, rates, treated)
+
+        for outcome, table in rates.items():
+            study = {"treated_state": state, "treated_fips": treated, "outcome": outcome,
+                     "unit": UNITS[outcome], "intervention_year": intervention}
+            pooled = {**study, **control_columns(controls, ranking)}
+            annual = comparison(table, treated, controls)
+            pre = annual.loc[:intervention - 1, "gap"]
+            metrics, trend = gap_diagnostics(pre, intervention)
+            matched_metrics, _ = gap_diagnostics(pre.iloc[-4:], intervention)
+            estimates = estimate_columns(annual, intervention)
+            summaries.append({
+                **pooled,
+                "pre_start_year": pre.index[0],
+                "pre_end_year": pre.index[-1],
+                "n_pre_years": len(pre),
+                **metrics,
+                "last_four_pre_gap_slope_per_year": matched_metrics["pre_gap_slope_per_year"],
+                "last_four_detrended_gap_rmse": matched_metrics["detrended_gap_rmse"],
+                **estimates,
+                "did_change_after_extrapolation": estimates["pretrend_extrapolated_did"] - estimates["standard_did"],
+            })
+            controls_summary.extend(
+                {**study, **row} for row in control_pretrends(table, treated, controls, ranking, intervention, metrics)
+            )
+            events.append(event_time_gaps(annual, intervention, trend).assign(**pooled))
+
+    event_time = pd.concat(events, ignore_index=True)
+    event_keys = ["treated_state", "treated_fips", "outcome", "unit", "year", "event_year", "period"]
+    return {
+        "pretrend_diagnostics": pd.DataFrame(summaries),
+        "individual_control_pretrends": pd.DataFrame(controls_summary),
+        "pretrend_event_time": event_time[[*event_keys, *event_time.columns.difference(event_keys, sort=False)]],
+    }
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--inputs", type=Path, default=Path("outputs"), help="Prepared Parquet input directory")
+    parser.add_argument("--florida", type=Path, default=Path("outputs/florida_analysis"))
+    parser.add_argument("--washington", type=Path, default=Path("outputs/washington_analysis"))
+    parser.add_argument("--output", type=Path, default=Path("outputs/cross_state_analysis"))
+    args = parser.parse_args()
+
+    tables = summarize(args.inputs, {"Florida": args.florida, "Washington": args.washington})
+    args.output.mkdir(parents=True, exist_ok=True)
+    for name, table in tables.items():
+        table.to_csv(args.output / f"{name}.csv", index=False, float_format="%.8f")
+
+
+if __name__ == "__main__":
+    main()

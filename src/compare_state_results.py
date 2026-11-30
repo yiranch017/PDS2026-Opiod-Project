@@ -7,7 +7,7 @@ import numpy as np
 import pandas as pd
 
 from analyze_policy import (
-    ELIGIBILITY, MORTALITY, SHIPMENTS, YEARS, comparison, contrasts, read_inputs,
+    ELIGIBILITY, MORTALITY, SHIPMENTS, YEARS, comparison, contrasts, fit_gap_trend, read_inputs,
     select_controls, state_rates,
 )
 from compare_control_screens import SCREEN_SCORES, compare_screens, screen_control_sets
@@ -147,7 +147,7 @@ def pretrend_results(sets, ranking, rates, treated, intervention):
                 outcome=outcome, unit=UNITS[outcome], scenario=scenario, comparison_group=group,
                 **control_columns(states, ranking), event_year=annual.index - intervention,
                 gap_change_since_first_pre=annual.gap - annual.gap.iloc[0],
-                pre_gap_slope_per_year=np.polyfit(annual.index - intervention, annual.gap, 1)[0],
+                pre_gap_slope_per_year=fit_gap_trend(annual.gap, intervention)[0],
             ).reset_index())
     return pd.concat(frames, ignore_index=True)
 
