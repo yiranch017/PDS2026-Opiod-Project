@@ -29,7 +29,7 @@ rates = {
 }
 
 validate_washington(annual, controls, rates)
-validate_estimates(estimates, annual)
+validate_estimates(estimates, annual, controls, rates)
 
 #check selected comparison states
 selected = controls.loc[controls["selected"]].copy()
