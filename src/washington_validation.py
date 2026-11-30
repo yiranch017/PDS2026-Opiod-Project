@@ -52,10 +52,11 @@ def validate_estimates(estimates, annual, controls, rates):
 
     scenarios = ["main"] + [f"omit_{fips}" for fips in selected]
     required = {(outcome, scenario) for outcome in ELIGIBILITY for scenario in scenarios}
-    checked = estimates.loc[estimates["scenario"].isin(scenarios)]
+    reported = estimates["scenario"].eq("main") | estimates["scenario"].str.startswith("omit_")
+    checked = estimates.loc[reported]
     keys = list(zip(checked["outcome"], checked["scenario"]))
     if len(keys) != len(required) or set(keys) != required:
-        raise ValueError("Missing or duplicate Washington scenario estimates")
+        raise ValueError("Missing, duplicate, or unexpected Washington scenario estimates")
 
     for outcome in ELIGIBILITY:
         group = annual.loc[annual["outcome"] == outcome].set_index("year")

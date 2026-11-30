@@ -46,7 +46,7 @@ These results should therefore be interpreted as descriptive comparisons rather 
 
 Mortality reporting coverage differs across the treatment and comparison states. Counties with eligible unintentional overdose mortality data represent approximately 87–90% of Washington's population, compared with approximately 36–70% of Maine's population across study years.
 
-Maine receives one-third of the comparison-group weight despite this lower coverage. In 2011, its reported mortality rate is based on six counties covering approximately 70% of the state population.
+Maine receives one-third of the comparison-group weight despite this lower coverage. In 2011, its reported mortality rate is based on six counties covering approximately 70% of the state population. During 2013–2015, eligible counties covered about 65–70% of Maine's population, according to `coverage.csv`.
 
 To assess the effect of missing observations, I compared the baseline mortality DiD with the existing sensitivity analyses:
 

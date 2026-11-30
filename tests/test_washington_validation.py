@@ -48,7 +48,7 @@ class WashingtonValidationTests(unittest.TestCase):
         annual["event_year"] = [1, 2, 3]
         with self.assertRaises(ValueError):
             validate_washington(annual, controls, rates)
-    
+
     def test_rejects_mixed_estimates(self):
         from analyze_policy import ELIGIBILITY, comparison, contrasts
 
@@ -100,6 +100,11 @@ class WashingtonValidationTests(unittest.TestCase):
 
         # All matching estimates pass.
         validate_estimates(estimates, annual, controls, rates)
+
+        # An unrecognized leave-one-out row must not appear in the report.
+        unexpected = estimates.loc[estimates["scenario"].eq("omit_23")].assign(scenario="omit_12")
+        with self.assertRaisesRegex(ValueError, "unexpected Washington scenario"):
+            validate_estimates(pd.concat([estimates, unexpected]), annual, controls, rates)
 
         # Swapping only a "Without Maine" estimate must fail.
         wrong = estimates.copy()
