@@ -17,12 +17,14 @@ STUDIES = {"Florida": ("12", 2010), "Washington": ("53", 2012)}
 CONTROL_COUNT = 3
 EXCLUDE = {"02", "11", "12", "53"}
 NO_POST_PRESCRIBING = "controls_with_no_post_prescribing_adoption"
+NO_POST_POLICY = "controls_with_no_post_tracked_adoption"
 MATCHED_POST = "first_three_full_post_years"
 PLOT_SCENARIOS = {
     "main": "Baseline",
     "add_population": "Add population to screen",
     "context_priority": "50% state context",
     NO_POST_PRESCRIBING: "No later prescribing adoption",
+    NO_POST_POLICY: "No later adoption in five categories",
     "include_transition_in_post": "Include transition year",
     MATCHED_POST: "First three full post-policy years",
     "complete_counties": "Counties observed in every year",
@@ -70,16 +72,30 @@ def control_columns(states, ranking):
     }
 
 
+def controls_without_post_adoptions(ranking, policies, intervention):
+    """Require complete post-policy coverage and no adoption across all tracked categories."""
+    columns = [column for column in policies if column.endswith("_adopted")]
+    post = policies.loc[policies.year.between(intervention + 1, YEARS[-1])]
+    known_no_adoption = post[columns].eq(False).fillna(False).all(axis=1)
+    known_years = known_no_adoption.groupby(post.state_fips).sum()
+    eligible = known_years.reindex(ranking.index).eq(YEARS[-1] - intervention)
+    return ranking.index[ranking.score.notna() & eligible][:CONTROL_COUNT].tolist()
+
+
 def robustness_results(estimates, sets, ranking, rates, treated, intervention):
     """Keep each saved sensitivity and add the alternative rankings and matched window."""
     baseline = sets["main"]
     control_groups = dict(sets)
     control_groups.update({f"omit_{fips}": [other for other in baseline if other != fips] for fips in baseline})
+    alternative_screens = {
+        scenario: states for scenario, states in sets.items()
+        if scenario in ("add_population", "context_priority", NO_POST_POLICY)
+    }
     indexed = estimates.set_index(["outcome", "scenario"])
     additions = []
     for outcome, table in rates.items():
         for scenario, states in control_groups.items():
-            if scenario in SCREEN_SCORES:
+            if scenario == "main" or scenario in alternative_screens:
                 continue
             expected = pd.Series(contrasts(comparison(table, treated, states), intervention))
             key = (outcome, scenario)
@@ -92,10 +108,10 @@ def robustness_results(estimates, sets, ranking, rates, treated, intervention):
             "outcome": outcome, "scenario": MATCHED_POST,
             **contrasts(baseline_rates, intervention, last_year=intervention + 3),
         })
-        for scenario in ("add_population", "context_priority"):
+        for scenario, states in alternative_screens.items():
             additions.append({
                 "outcome": outcome, "scenario": scenario,
-                **contrasts(comparison(table, treated, sets[scenario]), intervention),
+                **contrasts(comparison(table, treated, states), intervention),
             })
     estimates = pd.concat([estimates, pd.DataFrame(additions)], ignore_index=True)
     is_control_sensitivity = estimates.scenario.str.startswith("omit_") | estimates.scenario.eq(NO_POST_PRESCRIBING)
@@ -168,6 +184,9 @@ def summarize(inputs, result_folders):
         alternate = ranking.index[ranking.score.notna() & ranking.no_post_prescribing_adoption][:CONTROL_COUNT].tolist()
         if len(alternate) == CONTROL_COUNT:
             sets[NO_POST_PRESCRIBING] = alternate
+        no_post_adoptions = controls_without_post_adoptions(ranking, policies, intervention)
+        if len(no_post_adoptions) == CONTROL_COUNT:
+            sets[NO_POST_POLICY] = no_post_adoptions
         estimates, annual = read_results(result_folders[state], intervention, baseline, rates, treated)
 
         robust = robustness_results(estimates, sets, ranking, rates, treated, intervention).assign(
