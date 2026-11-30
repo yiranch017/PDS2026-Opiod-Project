@@ -117,3 +117,57 @@ def draw_event_time(trends, estimates, output):
     )
     figure.savefig(output, dpi=160)
     plt.close(figure)
+
+
+def prepolicy_panels(pre):
+    figure, axes = plt.subplots(2, 2, figsize=(11, 6.6), sharex=True, sharey="col", layout="constrained")
+    panels = []
+    for row, state in zip(axes, STATE_STYLES):
+        for axis, (outcome, title) in zip(row, OUTCOME_TITLES.items()):
+            data = pre.loc[pre.treated_state.eq(state) & pre.outcome.eq(outcome)]
+            axis.set_title(f"{state} · {title}", loc="left", fontsize=10.5, fontweight="bold")
+            axis.set_ylabel(data.unit.iloc[0], fontsize=9)
+            axis.set_xticks(range(int(pre.event_year.min()), 0))
+            style_axis(axis, "y")
+            panels.append((axis, state, data))
+    for axis in axes[-1]:
+        axis.set_xlabel("Years before the intervention")
+    return figure, panels
+
+
+def draw_prepolicy_rates(pre, output):
+    figure, panels = prepolicy_panels(pre)
+    for axis, state, data in panels:
+        color, marker = STATE_STYLES[state]
+        for column, label, line_color, symbol in [
+            ("treated", state, color, marker),
+            ("controls", "Pooled controls", COMPARISON_COLOR, "s"),
+        ]:
+            rate, se = data[column], data[f"{column}_se"]
+            axis.plot(data.event_year, rate, color=line_color, marker=symbol,
+                      markersize=4, linewidth=1.6, label=label)
+            axis.fill_between(data.event_year, rate - se, rate + se, color=line_color, alpha=.15, linewidth=0)
+        axis.legend(frameon=False, loc="upper left", fontsize=8)
+    figure.suptitle("Pre-policy outcome trends in treated and comparison states", fontweight="bold")
+    figure.supxlabel("Shading shows ±1 descriptive standard error for the annual rates.", fontsize=8)
+    figure.savefig(output, dpi=160)
+    plt.close(figure)
+
+
+def draw_prepolicy_gaps(pre, output):
+    figure, panels = prepolicy_panels(pre)
+    control_colors = ("#357887", "#915782", "#AD711C")
+    for axis, _, data in panels:
+        axis.axhline(0, color="#7A8189", linewidth=.8)
+        pooled = data.loc[data.comparison_group.eq("pooled")]
+        axis.plot(pooled.event_year, pooled.gap_change_vs_last_pre, color="#232D3D",
+                  marker="o", markersize=4, linewidth=2, label="Pooled controls")
+        individuals = data.loc[data.comparison_group.eq("individual")].groupby("control_states", sort=False)
+        for (control, path), color, linestyle in zip(individuals, control_colors, ("--", "-.", ":")):
+            axis.plot(path.event_year, path.gap_change_vs_last_pre, color=color, linestyle=linestyle,
+                      marker=".", markersize=5, linewidth=1.6, label=control)
+        axis.legend(frameon=False, loc="best", fontsize=8, ncol=2)
+    figure.suptitle("Pre-policy gaps with pooled and individual controls", fontweight="bold")
+    figure.supxlabel("Each treated-minus-control gap is centered on the last pre-policy year (year −1).", fontsize=8)
+    figure.savefig(output, dpi=160)
+    plt.close(figure)

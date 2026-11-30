@@ -10,6 +10,7 @@ from analyze_policy import (
     ELIGIBILITY, comparison, contrasts, fit_gap_trend, read_inputs, select_controls, state_rates,
 )
 from compare_state_results import CONTROL_COUNT, EXCLUDE, STUDIES, UNITS, control_columns, read_results
+from plot_state_comparison import draw_prepolicy_gaps, draw_prepolicy_rates
 
 
 def gap_diagnostics(pre_gap, intervention):
@@ -34,22 +35,30 @@ def estimate_columns(annual, intervention):
 
 def control_pretrends(table, treated, controls, ranking, intervention, pooled_metrics):
     """Compare each control alone and measure how omitting it changes the pooled result."""
+    summaries, paths = [], []
     for fips in controls:
         remaining = [control for control in controls if control != fips]
         for group, members in [("individual", [fips]), ("leave_one_out", remaining)]:
             annual = comparison(table, treated, members)
-            metrics, _ = gap_diagnostics(annual.loc[:intervention - 1, "gap"], intervention)
-            yield {
+            pre = annual.loc[:intervention - 1]
+            metrics, trend = gap_diagnostics(pre.gap, intervention)
+            group_columns = {
                 "comparison_group": group,
+                **control_columns(members, ranking),
+            }
+            summaries.append({
+                **group_columns,
                 "focal_control_fips": fips,
                 "focal_control": ranking.loc[fips, "state_name"],
-                **control_columns(members, ranking),
                 **metrics,
                 "slope_difference_from_pooled": (
                     metrics["pre_gap_slope_per_year"] - pooled_metrics["pre_gap_slope_per_year"]
                 ),
                 **estimate_columns(annual, intervention),
-            }
+            })
+            if group == "individual":
+                paths.append(event_time_gaps(pre, intervention, trend).assign(**group_columns))
+    return summaries, paths
 
 
 def event_time_gaps(annual, intervention, trend):
@@ -116,14 +125,15 @@ def summarize(inputs, result_folders):
                 **estimates,
                 "did_change_after_extrapolation": estimates["pretrend_extrapolated_did"] - estimates["standard_did"],
             })
-            controls_summary.extend(
-                {**study, **row} for row in control_pretrends(table, treated, controls, ranking, intervention, metrics)
-            )
-            events.append(event_time_gaps(annual, intervention, trend).assign(**pooled))
+            control_rows, control_paths = control_pretrends(table, treated, controls, ranking, intervention, metrics)
+            controls_summary.extend({**study, **row} for row in control_rows)
+            events.append(event_time_gaps(annual, intervention, trend).assign(**pooled, comparison_group="pooled"))
+            events.extend(path.assign(**study) for path in control_paths)
             placebos.extend({**pooled, **row} for row in placebo_diagnostics(annual.gap, intervention))
 
     event_time = pd.concat(events, ignore_index=True)
-    event_keys = ["treated_state", "treated_fips", "outcome", "unit", "year", "event_year", "period"]
+    event_keys = ["treated_state", "treated_fips", "outcome", "unit", "comparison_group",
+                  "control_states", "year", "event_year", "period"]
     return {
         "pretrend_diagnostics": pd.DataFrame(summaries),
         "individual_control_pretrends": pd.DataFrame(controls_summary),
@@ -144,6 +154,9 @@ def main():
     args.output.mkdir(parents=True, exist_ok=True)
     for name, table in tables.items():
         table.to_csv(args.output / f"{name}.csv", index=False, float_format="%.8f")
+    pre = tables["pretrend_event_time"].loc[lambda data: data.period.eq("pre")]
+    draw_prepolicy_rates(pre.loc[pre.comparison_group.eq("pooled")], args.output / "pretrend_comparison.png")
+    draw_prepolicy_gaps(pre, args.output / "prepolicy_gap_trends.png")
 
 
 if __name__ == "__main__":
