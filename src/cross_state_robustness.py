@@ -5,9 +5,13 @@ from pathlib import Path
 
 import pandas as pd
 
-from analyze_policy import ELIGIBILITY, MORTALITY, SHIPMENTS, YEARS, policy_estimates, read_inputs, state_rates
+from analyze_policy import (
+    ELIGIBILITY, MORTALITY, SHIPMENTS, YEARS, contrasts, fit_gap_trend, policy_estimates, read_inputs, state_rates,
+)
+from compare_parallel_trends import event_time_gaps, placebo_diagnostics
 from compare_state_results import (
-    NO_POST_POLICY, NO_POST_PRESCRIBING, STUDIES, robustness_results, study_control_sets,
+    MATCHED_POST, NO_POST_POLICY, NO_POST_PRESCRIBING, STUDIES, UNITS, control_columns,
+    robustness_results, study_control_sets,
 )
 
 MODEL = "Model specification"
@@ -32,6 +36,19 @@ SPECIFICATIONS = {
                           "Changes in prescribing policies among controls", "estimate"),
     NO_POST_POLICY: (CONTROLS, "Exclude later adoptions in five tracked categories",
                      "Concurrent prescribing or overdose-response policies among controls", "estimate"),
+    "first_full_post_year": (TIME, "First full post-policy year",
+                             "Timing of changes after the rollout", "estimate"),
+    MATCHED_POST: (TIME, "First three full post-policy years", "Unequal follow-up length", "estimate"),
+    "last_three_pre_full_post": (TIME, "Last three pre-policy years with full follow-up",
+                                 "Sensitivity to the pre-policy reference period", "estimate"),
+    "matched_three_pre_and_post": (TIME, "Three pre-policy and three post-policy years",
+                                   "Unequal pre-policy and post-policy window lengths", "estimate"),
+    "include_transition_in_post": (TIME, "Include transition year in follow-up",
+                                  "Timing of initial policy exposure", "estimate"),
+    "latest_placebo": (TIME, "Latest pre-policy placebo",
+                       "Similar gap changes before the intervention", "placebo"),
+    "placebo_real_benchmark": (TIME, "Real two-year benchmark for the placebo",
+                               "Unequal window lengths when comparing real and placebo values", "benchmark"),
     "complete_counties": (QUALITY, "Counties eligible in every year",
                           "Changing county coverage", "estimate"),
     "conditional_did_low": (QUALITY, "Conditional mortality bound: lower",
@@ -88,20 +105,87 @@ def build_matrix(details):
     return specification_metadata().join(values).reset_index()
 
 
+def window_estimate(annual, intervention, pre_start, post_end):
+    result = contrasts(annual, intervention, last_year=post_end, pre_start_year=pre_start)
+    return {
+        "pre_start_year": pre_start, "pre_end_year": intervention - 1,
+        "post_start_year": intervention + 1, "post_end_year": post_end,
+        "estimate": result["did"],
+        "pretrend_extrapolated_estimate": result["did_after_extrapolating_pre_gap_trend"],
+    }
+
+
+def temporal_results(annual, intervention, study):
+    """Vary the windows with the same outcomes and controls, then retain annual gaps."""
+    recent_start = intervention - 3
+    horizons = [
+        {**study, "pre_window": label, "post_years": horizon,
+         **window_estimate(annual, intervention, start, intervention + horizon)}
+        for label, start in [("full_pre", YEARS[0]), ("last_three_pre", recent_start)]
+        for horizon in (1, 2, 3)
+    ]
+    alternative_pre = {
+        **study, **window_estimate(annual, intervention, recent_start, YEARS[-1]),
+        "specification_id": "last_three_pre_full_post", "source_scenario": "shorter_pre_window",
+    }
+    balanced = {
+        **horizons[-1], "specification_id": "matched_three_pre_and_post", "source_scenario": "balanced_windows",
+    }
+
+    real_window = {
+        "real_pre_start_year": intervention - 2, "real_pre_end_year": intervention - 1,
+        "real_post_start_year": intervention + 1, "real_post_end_year": intervention + 2,
+    }
+    placebos = [{**study, **real_window, **row} for row in placebo_diagnostics(annual.gap, intervention)]
+    latest = placebos[-1]
+    placebo = {
+        **study, "specification_id": "latest_placebo", "source_scenario": "last_four_pre_years",
+        "pre_start_year": latest["placebo_pre_start_year"], "pre_end_year": latest["placebo_pre_end_year"],
+        "post_start_year": latest["placebo_first_post_year"], "post_end_year": latest["placebo_post_end_year"],
+        "estimate": latest["placebo_did"],
+    }
+    real = {
+        **study, **{field.removeprefix("real_"): year for field, year in real_window.items()},
+        "specification_id": "placebo_real_benchmark", "source_scenario": "real_two_year_did",
+        "estimate": latest["real_two_year_did"],
+    }
+    pre = annual.loc[:intervention - 1, "gap"]
+    event = event_time_gaps(annual, intervention, fit_gap_trend(pre, intervention)).assign(**study)
+    return [alternative_pre, balanced, placebo, real], horizons, placebos, event
+
+
 def summarize(inputs):
     panel, policies, context = read_inputs(inputs)
     rates = {outcome: state_rates(panel, outcome, panel[flag]) for outcome, flag in ELIGIBILITY.items()}
-    details = []
+    details, horizons, placebos, event_paths = [], [], [], []
     for state, (treated, intervention) in STUDIES.items():
         sets, ranking = study_control_sets(policies, context, rates, treated, intervention)
         controls = sets["main"]
         sample = panel.loc[panel.state_fips.isin([treated, *controls])]
-        _, estimates = policy_estimates(sample, rates, treated, controls, sets.get(NO_POST_PRESCRIBING, []), intervention)
+        annual, estimates = policy_estimates(
+            sample, rates, treated, controls, sets.get(NO_POST_PRESCRIBING, []), intervention,
+        )
         robustness = robustness_results(estimates, sets, ranking, rates, treated, intervention)
         details.append(existing_specifications(robustness, controls, ranking, state, intervention))
+        for outcome, series in annual.items():
+            study = {"treated_state": state, "outcome": outcome, "unit": UNITS[outcome],
+                     "intervention_year": intervention, **control_columns(controls, ranking)}
+            new_details, windows, checks, event = temporal_results(series, intervention, study)
+            details.append(pd.DataFrame(new_details))
+            horizons.extend(windows)
+            placebos.extend(checks)
+            event_paths.append(event)
 
-    details = pd.concat(details, ignore_index=True).join(specification_metadata(), on="specification_id")
-    return {"robustness_matrix": build_matrix(details), "robustness_details": details}
+    details = pd.concat(details, ignore_index=True).drop(
+        columns=["pre_window", "post_years", "pretrend_extrapolated_estimate"],
+    ).join(specification_metadata(), on="specification_id")
+    return {
+        "robustness_matrix": build_matrix(details),
+        "robustness_details": details,
+        "common_horizon_estimates": pd.DataFrame(horizons),
+        "placebo_estimates": pd.DataFrame(placebos),
+        "robustness_event_time": pd.concat(event_paths, ignore_index=True),
+    }
 
 
 def main():

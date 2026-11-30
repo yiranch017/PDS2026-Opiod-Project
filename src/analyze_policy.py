@@ -154,8 +154,8 @@ def fit_gap_trend(gap, reference_year):
     return np.polyfit(gap.index - reference_year, gap, 1)
 
 
-def contrasts(annual, intervention, include_transition=False, last_year=2015):
-    pre = annual.loc[annual.index < intervention, ["treated", "controls", "gap"]]
+def contrasts(annual, intervention, include_transition=False, last_year=2015, *, pre_start_year=None):
+    pre = annual.loc[pre_start_year:intervention - 1, ["treated", "controls", "gap"]]
     first_post = intervention if include_transition else intervention + 1
     post = annual.loc[first_post:last_year, ["treated", "controls", "gap"]]
     delta = post.mean() - pre.mean()
