@@ -35,33 +35,47 @@ def validate_washington(annual, controls, rates):
             atol=1e-7,
         ):
             raise ValueError("Expected 2011 as the pre-policy reference year")
-        
-def validate_estimates(estimates, annual):
-    main = estimates[estimates["scenario"] == "main"]
 
-    if len(main) != annual["outcome"].nunique():
-        raise ValueError("Missing or duplicate main estimates")
 
-    for outcome, group in annual.groupby("outcome"):
-        result = main[main["outcome"] == outcome]
+def validate_estimates(estimates, annual, controls, rates):
+    # Recompute every printed estimate from Washington rates and selected controls.
+    import pandas as pd
+    from analyze_policy import ELIGIBILITY, comparison, contrasts
 
-        if len(result) != 1:
-            raise ValueError("Missing main estimate for " + outcome)
+    if set(annual["outcome"]) != set(ELIGIBILITY):
+        raise ValueError("Both Washington outcomes must be present")
 
-        pre = group.loc[group["year"] < 2012, "gap"]
-        post = group.loc[group["year"] > 2012, "gap"]
+    selected = controls.loc[controls["selected"], "state_fips"].str.zfill(2).tolist()
+    if len(selected) != 3 or len(set(selected)) != 3 or "53" in selected:
+        raise ValueError("Expected three distinct Washington controls")
 
-        if len(pre) != 6 or len(post) != 3:
-            raise ValueError("Incomplete Washington analysis years")
+    scenarios = ["main"] + [f"omit_{fips}" for fips in selected]
+    required = {(outcome, scenario) for outcome in ELIGIBILITY for scenario in scenarios}
+    checked = estimates.loc[estimates["scenario"].isin(scenarios)]
+    keys = list(zip(checked["outcome"], checked["scenario"]))
+    if len(keys) != len(required) or set(keys) != required:
+        raise ValueError("Missing or duplicate Washington scenario estimates")
 
-        expected_did = post.mean() - pre.mean()
+    for outcome in ELIGIBILITY:
+        group = annual.loc[annual["outcome"] == outcome].set_index("year")
+        if len(group) != 10 or set(group.index) != set(range(2006, 2016)):
+            raise ValueError("Missing or duplicate Washington annual results")
 
-        if not np.isclose(
-            result["did"].iloc[0],
-            expected_did,
-            rtol=1e-6,
-            atol=1e-7,
-        ):
-            raise ValueError(
-                "estimates.csv does not match Washington annual trends"
-            )
+        for scenario in scenarios:
+            states = selected if scenario == "main" else [
+                fips for fips in selected if f"omit_{fips}" != scenario
+            ]
+            expected = contrasts(comparison(rates[outcome], "53", states), 2012)
+            row = checked.loc[
+                checked["outcome"].eq(outcome) & checked["scenario"].eq(scenario)
+            ].iloc[0]
+            for metric, value in expected.items():
+                actual = row[metric]
+                matches = (pd.isna(value) and pd.isna(actual)) or (
+                    pd.notna(value) and pd.notna(actual)
+                    and np.isclose(actual, value, rtol=1e-6, atol=1e-7)
+                )
+                if not matches:
+                    raise ValueError(
+                        f"Washington {outcome} {scenario} {metric} does not match source rates"
+                    )
