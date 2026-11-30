@@ -13,6 +13,7 @@ from compare_state_results import (
     MATCHED_POST, NO_POST_POLICY, NO_POST_PRESCRIBING, STUDIES, UNITS, control_columns,
     robustness_results, study_control_sets,
 )
+from plot_state_comparison import draw_outcome_robustness
 
 MODEL = "Model specification"
 CONTROLS = "Control groups"
@@ -65,6 +66,18 @@ MATRIX_COLUMNS = {
     ("Florida", MORTALITY): "fl_mortality",
     ("Washington", MORTALITY): "wa_mortality",
 }
+PLOT_ROWS = [
+    ("Baseline DiD", ["main"], "point"),
+    ("Pretrend extrapolation", ["pretrend_extrapolation"], "point"),
+    ("Omit one control", [f"omit_rank_{rank}" for rank in (1, 2, 3)], "solid"),
+    ("50% state context in ranking", ["context_priority"], "point"),
+    ("No later adoption in five categories", [NO_POST_POLICY], "point"),
+    ("First full post-policy year", ["first_full_post_year"], "point"),
+    ("First three full post-policy years", [MATCHED_POST], "point"),
+    ("Last three pre years, full follow-up", ["last_three_pre_full_post"], "point"),
+    ("Three pre and three post years", ["matched_three_pre_and_post"], "point"),
+    ("Counties eligible in every year", ["complete_counties"], "point"),
+]
 
 
 def specification_metadata():
@@ -78,13 +91,18 @@ def existing_specifications(robustness, controls, ranking, state, intervention):
     omitted_ids = {f"omit_{fips}": f"omit_rank_{rank}" for rank, fips in enumerate(controls, 1)}
     estimates = robustness.assign(specification_id=robustness.scenario.replace(omitted_ids))
     estimates = estimates.loc[estimates.specification_id.isin(SPECIFICATIONS) & estimates.outcome.isin(ELIGIBILITY)]
+    estimates = estimates.assign(
+        pretrend_extrapolated_estimate=estimates.did_after_extrapolating_pre_gap_trend.where(
+            ~estimates.specification_id.isin(["conditional_did_low", "conditional_did_high"]),
+        ),
+    )
     fits = estimates.loc[estimates.specification_id.eq("main")].assign(
         specification_id="pretrend_extrapolation",
         did=lambda rows: rows.did_after_extrapolating_pre_gap_trend,
     )
     fields = [
         "specification_id", "scenario", "outcome", "unit", "control_fips", "control_states",
-        "did", "post_start_year", "post_end_year",
+        "did", "post_start_year", "post_end_year", "pretrend_extrapolated_estimate",
     ]
     return pd.concat([estimates, fits], ignore_index=True)[fields].rename(columns={
         "scenario": "source_scenario", "did": "estimate",
@@ -177,7 +195,7 @@ def summarize(inputs):
             event_paths.append(event)
 
     details = pd.concat(details, ignore_index=True).drop(
-        columns=["pre_window", "post_years", "pretrend_extrapolated_estimate"],
+        columns=["pre_window", "post_years"],
     ).join(specification_metadata(), on="specification_id")
     return {
         "robustness_matrix": build_matrix(details),
@@ -186,6 +204,24 @@ def summarize(inputs):
         "placebo_estimates": pd.DataFrame(placebos),
         "robustness_event_time": pd.concat(event_paths, ignore_index=True),
     }
+
+
+def draw_figures(matrix, output):
+    shipment_columns = {state: MATRIX_COLUMNS[state, SHIPMENTS] for state in STUDIES}
+    mortality_columns = {state: MATRIX_COLUMNS[state, MORTALITY] for state in STUDIES}
+    draw_outcome_robustness(
+        matrix, shipment_columns, [*PLOT_ROWS, ("Exclude flagged shipments", ["exclude_flagged_shipments"], "point")],
+        "Robustness of recorded opioid shipment estimates", UNITS[SHIPMENTS],
+        "Solid segments show the range after omitting one control at a time.",
+        output / "shipment_robustness.png",
+    )
+    draw_outcome_robustness(
+        matrix, mortality_columns,
+        [*PLOT_ROWS, ("Conditional missing-count bounds", ["conditional_did_low", "conditional_did_high"], "dotted")],
+        "Robustness of unintentional drug overdose mortality estimates", UNITS[MORTALITY],
+        "Solid segments show control-omission ranges. Dotted segments show conditional missing-count bounds.",
+        output / "mortality_robustness.png",
+    )
 
 
 def main():
@@ -198,6 +234,7 @@ def main():
     args.output.mkdir(parents=True, exist_ok=True)
     for name, table in tables.items():
         table.to_csv(args.output / f"{name}.csv", index=False, float_format="%.8f")
+    draw_figures(tables["robustness_matrix"], args.output)
 
 
 if __name__ == "__main__":
