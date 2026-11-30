@@ -35,3 +35,33 @@ def validate_washington(annual, controls, rates):
             atol=1e-7,
         ):
             raise ValueError("Expected 2011 as the pre-policy reference year")
+        
+def validate_estimates(estimates, annual):
+    main = estimates[estimates["scenario"] == "main"]
+
+    if len(main) != annual["outcome"].nunique():
+        raise ValueError("Missing or duplicate main estimates")
+
+    for outcome, group in annual.groupby("outcome"):
+        result = main[main["outcome"] == outcome]
+
+        if len(result) != 1:
+            raise ValueError("Missing main estimate for " + outcome)
+
+        pre = group.loc[group["year"] < 2012, "gap"]
+        post = group.loc[group["year"] > 2012, "gap"]
+
+        if len(pre) != 6 or len(post) != 3:
+            raise ValueError("Incomplete Washington analysis years")
+
+        expected_did = post.mean() - pre.mean()
+
+        if not np.isclose(
+            result["did"].iloc[0],
+            expected_did,
+            rtol=1e-6,
+            atol=1e-7,
+        ):
+            raise ValueError(
+                "estimates.csv does not match Washington annual trends"
+            )

@@ -5,7 +5,7 @@ from pathlib import Path
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from washington_validation import validate_washington
+from washington_validation import validate_washington, validate_estimates
 
 
 class WashingtonValidationTests(unittest.TestCase):
@@ -48,6 +48,31 @@ class WashingtonValidationTests(unittest.TestCase):
         annual["event_year"] = [1, 2, 3]
         with self.assertRaises(ValueError):
             validate_washington(annual, controls, rates)
+    
+    def test_rejects_mixed_estimates(self):
+        years = list(range(2006, 2016))
+
+        annual = pd.DataFrame({
+            "outcome": ["mortality"] * 10,
+            "year": years,
+            "gap": [2] * 6 + [3, 4, 5, 6],
+        })
+
+        estimates = pd.DataFrame({
+            "outcome": ["mortality"],
+            "scenario": ["main"],
+            "did": [3.0],
+        })
+
+        # Washington estimate matches its annual trends
+        validate_estimates(estimates, annual)
+
+        # Florida estimate substituted into Washington inputs
+        estimates["did"] = -6.26
+
+        with self.assertRaises(ValueError):
+            validate_estimates(estimates, annual)
+
 
 
 if __name__ == "__main__":

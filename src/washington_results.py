@@ -5,7 +5,7 @@ import numpy as np
 import pandas as pd
 
 from analyze_policy import ELIGIBILITY, read_inputs, state_rates
-from washington_validation import validate_washington
+from washington_validation import validate_washington, validate_estimates
 
 
 output = Path("outputs/washington_analysis")
@@ -29,6 +29,7 @@ rates = {
 }
 
 validate_washington(annual, controls, rates)
+validate_estimates(estimates, annual)
 
 #check selected comparison states
 selected = controls.loc[controls["selected"]].copy()
