@@ -23,6 +23,7 @@ def validate_washington(annual, controls, rates):
         if not (
             np.allclose(group["treated"], expected_wa, rtol=1e-6)
             and np.allclose(group["controls"], expected_controls, rtol=1e-6)
+            and np.allclose(group["gap"], expected_wa - expected_controls, rtol=1e-6, atol=1e-7)
         ):
             raise ValueError("Inputs do not match Washington or its selected controls")
 
