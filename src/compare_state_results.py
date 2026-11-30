@@ -11,12 +11,23 @@ from analyze_policy import (
     select_controls, state_rates,
 )
 from compare_control_screens import SCREEN_SCORES, compare_screens, screen_control_sets
+from plot_state_comparison import draw_did, draw_event_time, draw_robustness
 
 STUDIES = {"Florida": ("12", 2010), "Washington": ("53", 2012)}
 CONTROL_COUNT = 3
 EXCLUDE = {"02", "11", "12", "53"}
 NO_POST_PRESCRIBING = "controls_with_no_post_prescribing_adoption"
 MATCHED_POST = "first_three_full_post_years"
+PLOT_SCENARIOS = {
+    "main": "Baseline",
+    "add_population": "Add population to screen",
+    "context_priority": "50% state context",
+    NO_POST_PRESCRIBING: "No later prescribing adoption",
+    "include_transition_in_post": "Include transition year",
+    MATCHED_POST: "First three full post-policy years",
+    "complete_counties": "Counties observed in every year",
+    "equal_county_weights": "Equal county weights",
+}
 UNITS = {
     SHIPMENTS: "grams per resident",
     MORTALITY: "deaths per 100,000 residents",
@@ -195,7 +206,7 @@ def main():
     parser.add_argument("--washington", type=Path, default=Path("outputs/washington_analysis"))
     parser.add_argument("--output", type=Path, default=Path("outputs/cross_state_analysis"))
     args = parser.parse_args()
-    estimates, robustness, pretrends, histories, _ = summarize(
+    estimates, robustness, pretrends, histories, trends = summarize(
         args.inputs, {"Florida": args.florida, "Washington": args.washington},
     )
     args.output.mkdir(parents=True, exist_ok=True)
@@ -205,6 +216,9 @@ def main():
     }
     for name, table in tables.items():
         table.to_csv(args.output / f"{name}.csv", index=False, float_format="%.8f")
+    draw_did(trends, estimates, args.output / "cross_state_did.png")
+    draw_robustness(robustness, PLOT_SCENARIOS, args.output / "robustness_comparison.png")
+    draw_event_time(trends, estimates, args.output / "event_time_comparison.png")
 
 
 if __name__ == "__main__":
