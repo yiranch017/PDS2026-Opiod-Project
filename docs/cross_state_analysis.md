@@ -48,6 +48,8 @@ PDMP stands for prescription drug monitoring program. All six baseline controls 
 
 ## Pre-policy trends and sensitivity
 
+The [parallel-trends report](parallel_trends.md) compares all four state-outcome pairs using the same slope, detrended RMSE, leave-one-out, and placebo diagnostics.
+
 The [pre-policy trend table](../outputs/cross_state_analysis/pretrend_comparison.csv) shows annual treated-minus-control gaps, their changes from 2006, and the linear pre-policy slopes for pooled and individual controls. The pooled Florida shipment gap rose by 0.041 grams per resident per year, while Washington's fell by 0.017. Florida's near-flat pooled mortality slope (−0.03 deaths per 100,000 per year) masks opposing movements with individual controls. Washington's pooled mortality slope was −0.48, with individual slopes ranging from −1.49 against Utah to +0.47 against Maine. These differences limit how confidently the baseline groups represent untreated trends.
 
 ![Policy-year-aligned shipment and mortality gaps](../outputs/cross_state_analysis/event_time_comparison.png)

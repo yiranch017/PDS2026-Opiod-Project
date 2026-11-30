@@ -23,6 +23,14 @@ Each baseline run produces `estimates.csv`, `control_selection.csv`, `difference
 
 See the [cross-state results and control-state audit](docs/cross_state_analysis.md) for the design, policy histories, pre-policy trends, and sensitivity findings.
 
+## Reproduce the parallel-trends diagnostics
+
+```bash
+python src/compare_parallel_trends.py
+```
+
+The command uses the prepared Parquet data and checks the saved baseline estimates and control selections before generating diagnostics for both outcomes in both states. It accepts the same `--inputs`, `--florida`, `--washington`, and `--output` options as the cross-state comparison. The [parallel-trends report](docs/parallel_trends.md) explains the policy-year alignment, pre-policy fits, individual and leave-one-out controls, and placebo windows.
+
 ## Compare alternative control rankings
 
 Run from the repository root after installing the analysis dependencies:

@@ -1,0 +1,25 @@
+treated_state,treated_fips,outcome,unit,intervention_year,comparison_group,control_fips,control_states,focal_control_fips,focal_control,pre_gap_slope_per_year,detrended_gap_rmse,pre_gap_change_first_to_last,max_abs_pre_gap_from_last_pre,slope_difference_from_pooled,standard_did,pretrend_extrapolated_did
+Florida,12,base_weight_g_per_person,grams per resident,2010,individual,10,Delaware,10,Delaware,0.01118801,0.01920907,0.04239072,0.06180199,-0.03023363,-0.18549707,-0.24703113
+Florida,12,base_weight_g_per_person,grams per resident,2010,leave_one_out,"42, 26","Pennsylvania, Michigan",10,Delaware,0.05653845,0.02193958,0.16836320,0.16836320,0.01511681,-0.18273307,-0.49369454
+Florida,12,base_weight_g_per_person,grams per resident,2010,individual,42,Pennsylvania,42,Pennsylvania,0.05669048,0.02097456,0.16886322,0.16886322,0.01526884,-0.17948795,-0.49128557
+Florida,12,base_weight_g_per_person,grams per resident,2010,leave_one_out,"10, 26","Delaware, Michigan",42,Pennsylvania,0.03378722,0.02011496,0.10512695,0.10512695,-0.00763442,-0.18573763,-0.37156732
+Florida,12,base_weight_g_per_person,grams per resident,2010,individual,26,Michigan,26,Michigan,0.05638642,0.02290460,0.16786318,0.16786318,0.01496479,-0.18597818,-0.49610350
+Florida,12,base_weight_g_per_person,grams per resident,2010,leave_one_out,"10, 42","Delaware, Pennsylvania",26,Michigan,0.03393924,0.01918436,0.10562697,0.10562697,-0.00748239,-0.18249251,-0.36915835
+Florida,12,deaths_unintentional_per_100k,"deaths per 100,000 residents",2010,individual,10,Delaware,10,Delaware,-0.76674230,0.49383354,-1.85946209,2.03842273,-0.73830444,-6.46482995,-2.24774732
+Florida,12,deaths_unintentional_per_100k,"deaths per 100,000 residents",2010,leave_one_out,"42, 26","Pennsylvania, Michigan",10,Delaware,0.34071436,0.23487684,0.96593573,0.96593573,0.36915222,-6.15775486,-8.03168385
+Florida,12,deaths_unintentional_per_100k,"deaths per 100,000 residents",2010,individual,42,Pennsylvania,42,Pennsylvania,0.32920310,0.08597875,1.03092395,1.03092395,0.35764096,-7.23885241,-9.04946946
+Florida,12,deaths_unintentional_per_100k,"deaths per 100,000 residents",2010,leave_one_out,"10, 26","Delaware, Michigan",42,Pennsylvania,-0.20725834,0.32032151,-0.47925729,1.11279241,-0.17882048,-5.77074363,-4.63082278
+Florida,12,deaths_unintentional_per_100k,"deaths per 100,000 residents",2010,individual,26,Michigan,26,Michigan,0.35222562,0.55185708,0.90094750,1.00657583,0.38066348,-5.07665731,-7.01389824
+Florida,12,deaths_unintentional_per_100k,"deaths per 100,000 residents",2010,leave_one_out,"10, 42","Delaware, Pennsylvania",26,Michigan,-0.21876960,0.27130876,-0.41426907,0.64062232,-0.19033174,-6.85184118,-5.64860839
+Washington,53,base_weight_g_per_person,grams per resident,2012,individual,45,South Carolina,45,South Carolina,-0.02358615,0.02093496,-0.12111850,0.12901953,-0.00689427,-0.13555917,-0.00583535
+Washington,53,base_weight_g_per_person,grams per resident,2012,leave_one_out,"23, 49","Maine, Utah",45,South Carolina,-0.01324474,0.01015629,-0.06393078,0.06651973,0.00344714,-0.04856636,0.02427970
+Washington,53,base_weight_g_per_person,grams per resident,2012,individual,23,Maine,23,Maine,-0.01989876,0.01086024,-0.09513103,0.09513103,-0.00320689,-0.01932576,0.09011742
+Washington,53,base_weight_g_per_person,grams per resident,2012,leave_one_out,"45, 49","South Carolina, Utah",23,Maine,-0.01508843,0.01482763,-0.07692451,0.08741473,0.00160344,-0.10668306,-0.02369668
+Washington,53,base_weight_g_per_person,grams per resident,2012,individual,49,Utah,49,Utah,-0.00659072,0.00956852,-0.03273052,0.04580993,0.01010116,-0.07780695,-0.04155801
+Washington,53,base_weight_g_per_person,grams per resident,2012,leave_one_out,"45, 23","South Carolina, Maine",49,Utah,-0.02174246,0.01533686,-0.10812477,0.10812477,-0.00505058,-0.07744247,0.04214104
+Washington,53,deaths_unintentional_per_100k,"deaths per 100,000 residents",2012,individual,45,South Carolina,45,South Carolina,-0.40521329,1.26752221,0.21802632,3.24029023,0.07054278,-1.30297178,0.92570130
+Washington,53,deaths_unintentional_per_100k,"deaths per 100,000 residents",2012,leave_one_out,"23, 49","Maine, Utah",45,South Carolina,-0.51102746,0.32572204,-2.00771366,2.00771366,-0.03527139,-5.64983095,-2.83917990
+Washington,53,deaths_unintentional_per_100k,"deaths per 100,000 residents",2012,individual,23,Maine,23,Maine,0.46944744,0.32673626,2.94307902,2.94307902,0.94520351,-4.87631567,-7.45827660
+Washington,53,deaths_unintentional_per_100k,"deaths per 100,000 residents",2012,leave_one_out,"45, 49","South Carolina, Utah",23,Maine,-0.94835783,0.78912531,-3.37024001,3.57251765,-0.47260176,-3.86315901,1.35280905
+Washington,53,deaths_unintentional_per_100k,"deaths per 100,000 residents",2012,individual,49,Utah,49,Utah,-1.49150237,0.35132452,-6.95850634,6.95850634,-1.01574630,-6.42334624,1.77991679
+Washington,53,deaths_unintentional_per_100k,"deaths per 100,000 residents",2012,leave_one_out,"45, 23","South Carolina, Maine",49,Utah,0.03211708,0.79300936,1.58055267,2.28619613,0.50787315,-3.08964372,-3.26628765
