@@ -5,7 +5,7 @@ from pathlib import Path
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from compare_parallel_trends import event_time_gaps, gap_diagnostics
+from compare_parallel_trends import event_time_gaps, gap_diagnostics, placebo_diagnostics
 
 
 class ParallelTrendsTests(unittest.TestCase):
@@ -27,3 +27,17 @@ class ParallelTrendsTests(unittest.TestCase):
         self.assertEqual(result.period.tolist(), ["pre", "pre", "transition", "post"])
         self.assertEqual(result.gap_change_vs_last_pre.tolist(), [-2, 0, 6, -1])
         self.assertEqual(result.extrapolated_pre_gap.tolist(), [2, 4, 6, 8])
+
+    def test_placebo_windows_stay_before_actual_intervention(self):
+        gap = pd.Series([0, 1, 2, 3, 6, 7, 100, 9, 12, 500], index=range(2006, 2016))
+        washington = list(placebo_diagnostics(gap, 2012))
+        self.assertEqual([row["placebo_first_post_year"] for row in washington], [2008, 2009, 2010])
+        self.assertEqual([row["placebo_did"] for row in washington], [2, 3, 4])
+        self.assertEqual([row["last_four_pre_years"] for row in washington], [False, False, True])
+        self.assertEqual(washington[-1]["placebo_post_end_year"], 2011)
+        self.assertEqual(washington[-1]["real_two_year_did"], 4)
+
+        florida = list(placebo_diagnostics(gap, 2010))
+        self.assertEqual(len(florida), 1)
+        self.assertEqual(florida[0]["placebo_post_end_year"], 2009)
+        self.assertTrue(florida[0]["last_four_pre_years"])

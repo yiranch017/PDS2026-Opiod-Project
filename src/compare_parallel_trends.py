@@ -65,10 +65,31 @@ def event_time_gaps(annual, intervention, trend):
     ).reset_index()
 
 
+def placebo_diagnostics(gap, intervention):
+    """Compare adjacent two-year means entirely within the actual pre-policy period."""
+    pre = gap.loc[:intervention - 1]
+    real_pre = pre.iloc[-2:]
+    real_post = gap.loc[intervention + 1:intervention + 2]
+    for start in range(len(pre) - 3):
+        window = pre.iloc[start:start + 4]
+        placebo_pre, placebo_post = window.iloc[:2], window.iloc[2:]
+        yield {
+            "placebo_first_post_year": placebo_post.index[0],
+            "placebo_pre_start_year": placebo_pre.index[0],
+            "placebo_pre_end_year": placebo_pre.index[-1],
+            "placebo_post_end_year": placebo_post.index[-1],
+            "last_four_pre_years": placebo_post.index[-1] == intervention - 1,
+            "placebo_did": placebo_post.mean() - placebo_pre.mean(),
+            "real_two_year_pre_mean_gap": real_pre.mean(),
+            "real_two_year_post_mean_gap": real_post.mean(),
+            "real_two_year_did": real_post.mean() - real_pre.mean(),
+        }
+
+
 def summarize(inputs, result_folders):
     panel, policies, context = read_inputs(inputs)
     rates = {outcome: state_rates(panel, outcome, panel[flag]) for outcome, flag in ELIGIBILITY.items()}
-    summaries, controls_summary, events = [], [], []
+    summaries, controls_summary, events, placebos = [], [], [], []
     for state, (treated, intervention) in STUDIES.items():
         controls, ranking = select_controls(
             policies, context, rates, treated, intervention, EXCLUDE, CONTROL_COUNT,
@@ -99,6 +120,7 @@ def summarize(inputs, result_folders):
                 {**study, **row} for row in control_pretrends(table, treated, controls, ranking, intervention, metrics)
             )
             events.append(event_time_gaps(annual, intervention, trend).assign(**pooled))
+            placebos.extend({**pooled, **row} for row in placebo_diagnostics(annual.gap, intervention))
 
     event_time = pd.concat(events, ignore_index=True)
     event_keys = ["treated_state", "treated_fips", "outcome", "unit", "year", "event_year", "period"]
@@ -106,6 +128,7 @@ def summarize(inputs, result_folders):
         "pretrend_diagnostics": pd.DataFrame(summaries),
         "individual_control_pretrends": pd.DataFrame(controls_summary),
         "pretrend_event_time": event_time[[*event_keys, *event_time.columns.difference(event_keys, sort=False)]],
+        "placebo_diagnostics": pd.DataFrame(placebos),
     }
 
 
