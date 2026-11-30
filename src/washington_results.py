@@ -5,6 +5,7 @@ import numpy as np
 import pandas as pd
 
 from analyze_policy import ELIGIBILITY, read_inputs, state_rates
+from washington_validation import validate_washington
 
 
 output = Path("outputs/washington_analysis")
@@ -17,6 +18,17 @@ controls = pd.read_csv(
     dtype={"state_fips": str}
 )
 annual = pd.read_csv(output / "annual_trends.csv")
+
+#load county data to compare individual state trends
+panel, policies, context = read_inputs(Path("outputs"))
+
+#check that the files are from the washington run
+rates = {
+    outcome: state_rates(panel, outcome, panel[flag])
+    for outcome, flag in ELIGIBILITY.items()
+}
+
+validate_washington(annual, controls, rates)
 
 #check selected comparison states
 selected = controls.loc[controls["selected"]].copy()
@@ -84,23 +96,19 @@ summary.to_csv(
 print("\nSENSITIVITY RESULTS")
 print(summary.to_string(index=False))
 
-
-#load county data to compare individual state trends
-panel, policies, context = read_inputs(Path("outputs"))
-
 pretrend_results = []
 pretrend_gaps = {}
 
 for outcome, flag in ELIGIBILITY.items():
 
     #calculate population weighted state rates
-    rates = state_rates(panel, outcome, panel[flag])
+    rates_outcome = rates[outcome]
 
-    rates = rates[
-        rates["state_fips"].isin(["53"] + control_fips)
+    rates_outcome = rates_outcome[
+        rates_outcome["state_fips"].isin(["53"] + control_fips)
     ]
 
-    wide = rates.pivot(
+    wide = rates_outcome.pivot(
         index="year",
         columns="state_fips",
         values="rate"
@@ -171,9 +179,15 @@ for ax, outcome in zip(axes, ELIGIBILITY):
         )
 
     ax.axhline(0, color="gray", linestyle="--")
-    ax.set_title(outcome.replace("_", " ").title())
+    ax.set_title(
+        "Opioid shipments" if "base_weight" in outcome
+        else "Unintentional drug overdose deaths"
+    )
     ax.set_xlabel("Year")
-    ax.set_ylabel("Change in WA-control gap since 2006")
+    ax.set_ylabel(
+        "Change in gap (grams/resident)" if "base_weight" in outcome
+        else "Change in gap (deaths/100,000)"
+    )
     ax.legend()
 
 fig.suptitle("Washington: individual control pre-policy gaps")

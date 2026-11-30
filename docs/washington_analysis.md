@@ -41,3 +41,61 @@ The mortality gap became increasingly negative over the same period. By 2015, Wa
 Although this pattern indicates increasing divergence in mortality outcomes, it does not establish a causal policy effect. Washington and its comparison states already exhibited differences in pre-policy trends.
 
 These results should therefore be interpreted as descriptive comparisons rather than formal causal event-study estimates.
+
+## Mortality Coverage and Sensitivity
+
+Mortality reporting coverage differs across the treatment and comparison states. Counties with eligible unintentional overdose mortality data represent approximately 87–90% of Washington's population, compared with approximately 36–70% of Maine's population across study years.
+
+Maine receives one-third of the comparison-group weight despite this lower coverage. In 2011, its reported mortality rate is based on six counties covering approximately 70% of the state population.
+
+To assess the effect of missing observations, I compared the baseline mortality DiD with the existing sensitivity analyses:
+
+| Analysis | Mortality DiD (deaths/100,000) |
+|---|---:|
+| Baseline | −4.20 |
+| Counties eligible in every year | −4.72 |
+| Conditional lower-bound scenario | −13.56 |
+| Conditional upper-bound scenario | +6.38 |
+
+The negative estimate remains when restricting the analysis to consistently observed counties. However, the conditional missing-count sensitivity range crosses zero, indicating that the direction of the result is sensitive to assumptions about missing mortality counts. These bounds are not a statistical confidence interval.
+
+## Intervention Timing
+
+Washington's chronic noncancer pain management rules took effect on January 2, 2012, according to Washington State Register WSR 11-12-025.
+
+I excluded 2012 from the baseline post-policy period to allow time for changes in prescribing practices and downstream outcomes to emerge. This is a modeling choice rather than a claim that the policy was not active during 2012.
+
+As a sensitivity check, including 2012 in the post-policy period changes the mortality DiD estimate from −4.20 to approximately −3.61 deaths per 100,000. The direction remains negative.
+
+Source: https://lawfilesext.leg.wa.gov/law/wsr/2011/12/11-12-025.htm
+
+## Alternative Control Selection
+
+PR #9 also evaluated comparison-state rankings using population and alternative weighting of state characteristics.
+
+Adding population at the original weights did not change Washington's three selected controls. Increasing the weight assigned to state context replaced Maine with Missouri, but the alternative had a steeper pre-policy mortality gap.
+
+Therefore, alternative control selection does not clearly resolve the parallel-trends concern.
+
+## Reproducing the Analysis
+
+From the repository root, with the prepared county-panel, policy, context, and drug-shipment inputs available, run:
+
+```bash
+python src/analyze_policy.py --treated 53 --intervention 2012 --output outputs/washington_analysis
+python src/washington_results.py
+```
+
+The first command generates the Washington DiD inputs. The second validates those inputs and produces Washington-specific pretrend, sensitivity, and event-time diagnostics.
+
+Run all tests with:
+
+```bash
+python -m unittest discover -s tests
+```
+
+## Final Interpretation
+
+The results suggest lower relative recorded opioid shipments and unintentional drug overdose mortality in Washington after 2012 under the baseline comparison.
+
+However, differences in pre-policy trends, variation in mortality reporting coverage, and sensitivity to missing-count assumptions prevent a strong causal interpretation. In particular, the shipment estimate changes sign under pretrend extrapolation, and the conditional mortality sensitivity range spans both negative and positive values.
