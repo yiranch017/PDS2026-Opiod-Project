@@ -31,6 +31,15 @@ python src/compare_parallel_trends.py
 
 The command uses the prepared Parquet data and checks the saved baseline estimates and control selections before generating diagnostics for both outcomes in both states. It accepts the same `--inputs`, `--florida`, `--washington`, and `--output` options as the cross-state comparison. The [parallel-trends report](docs/parallel_trends.md) explains the policy-year alignment, pre-policy fits, individual and leave-one-out controls, and placebo windows.
 
+## Reproduce the unified robustness analysis
+
+```bash
+python src/cross_state_robustness.py
+python -m unittest discover -s tests -v
+```
+
+The command recomputes the four state-outcome comparisons and all checks from the prepared county and state inputs. It writes the [robustness matrix](outputs/cross_state_analysis/robustness_matrix.csv), detailed specifications, common horizons, placebo windows, event-time gaps, and separate figures for shipments and mortality. Pass `--inputs` to use a different prepared input directory and `--output` to generate the files separately. See the [robustness report](docs/unified_robustness.md) for the evidence and interpretation.
+
 ## Compare alternative control rankings
 
 Run from the repository root after installing the analysis dependencies:

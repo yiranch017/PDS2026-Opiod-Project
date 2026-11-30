@@ -107,7 +107,7 @@ def existing_specifications(robustness, controls, ranking, state, intervention):
     return pd.concat([estimates, fits], ignore_index=True)[fields].rename(columns={
         "scenario": "source_scenario", "did": "estimate",
     }).assign(
-        treated_state=state, intervention_year=intervention,
+        treated_state=state, treated_fips=STUDIES[state][0], intervention_year=intervention,
         pre_start_year=YEARS[0], pre_end_year=intervention - 1,
         omitted_control=lambda rows: rows.source_scenario.map({
             scenario: ranking.loc[scenario.removeprefix("omit_"), "state_name"] for scenario in omitted_ids
@@ -186,7 +186,7 @@ def summarize(inputs):
         robustness = robustness_results(estimates, sets, ranking, rates, treated, intervention)
         details.append(existing_specifications(robustness, controls, ranking, state, intervention))
         for outcome, series in annual.items():
-            study = {"treated_state": state, "outcome": outcome, "unit": UNITS[outcome],
+            study = {"treated_state": state, "treated_fips": treated, "outcome": outcome, "unit": UNITS[outcome],
                      "intervention_year": intervention, **control_columns(controls, ranking)}
             new_details, windows, checks, event = temporal_results(series, intervention, study)
             details.append(pd.DataFrame(new_details))
