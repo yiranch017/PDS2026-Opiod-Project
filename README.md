@@ -8,6 +8,21 @@ We examine changes in recorded opioid shipments and unintentional drug overdose 
 - **Washington** compares 2006–2011 with 2013–2015 (2012 is a transition year), using South Carolina, Maine, and Utah as initial controls. See the [Washington analysis and limitations](docs/washington_analysis.md).
 - **Team report** is in draft and incorporates both state analyses and their limitations.
 
+## Reproduce the cross-state comparison
+
+After installing `requirements.txt`, run the same baseline pipeline for both states and then combine their results.
+
+```bash
+python src/analyze_policy.py --treated 12 --intervention 2010 --output outputs/florida_analysis_local
+python src/analyze_policy.py --treated 53 --intervention 2012 --output outputs/washington_analysis_local
+python src/compare_state_results.py --florida outputs/florida_analysis_local --washington outputs/washington_analysis_local
+python -m unittest discover -s tests -v
+```
+
+Each baseline run produces `estimates.csv`, `control_selection.csv`, `difference_in_differences.png`, and `appendix_pre_post.png` using the same outcome definitions and figure conventions. The comparison command writes the [cross-state tables and figures](outputs/cross_state_analysis). Run it without arguments to use the checked-in state results, or pass `--output` to write to a separate directory.
+
+See the [cross-state results and control-state audit](docs/cross_state_analysis.md) for the design, policy histories, pre-policy trends, and sensitivity findings.
+
 ## Compare alternative control rankings
 
 Run from the repository root after installing the analysis dependencies:
@@ -44,7 +59,7 @@ python src/washington_results.py
 python -m unittest discover -s tests -v
 ```
 
-The [Washington memo](docs/washington_analysis.md) describes control selection, pre-policy trends, mortality coverage, sensitivity results, and limitations. The first command generates `outputs/washington_analysis/appendix_pre_post.png` and `outputs/washington_analysis/difference_in_differences.png` locally; these generated figures are not committed to the repository. The second command checks input consistency and saves individual-control pretrend and event-time diagnostics.
+The [Washington memo](docs/washington_analysis.md) describes control selection, pre-policy trends, mortality coverage, sensitivity results, and limitations. The first command regenerates the [DiD figure](outputs/washington_analysis/difference_in_differences.png), [pre-post figure](outputs/washington_analysis/appendix_pre_post.png), and [estimates and sensitivity checks](outputs/washington_analysis/estimates.csv). The second command checks input consistency and saves additional Washington diagnostics locally.
 
 ## Data
 
