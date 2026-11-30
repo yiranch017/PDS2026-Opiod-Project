@@ -1,0 +1,301 @@
+treated_state,scenario,state_fips,control_state,year,period,ranking_score,pdmp_access_active,pdmp_mandate_active,pain_clinic_law_active,naloxone_access_active,good_samaritan_active,pdmp_access_adopted,pdmp_mandate_adopted,pain_clinic_law_adopted,naloxone_access_adopted,good_samaritan_adopted,base_weight_g_per_person_min_pre_population_share,deaths_unintentional_per_100k_min_pre_population_share
+Florida,main,10,Delaware,2006,pre,0.86931764,False,False,False,False,False,False,False,False,False,False,1.00000000,0.78773794
+Florida,main,10,Delaware,2007,pre,0.86931764,False,False,False,False,False,False,False,False,False,False,1.00000000,0.78773794
+Florida,main,10,Delaware,2008,pre,0.86931764,False,False,False,False,False,False,False,False,False,False,1.00000000,0.78773794
+Florida,main,10,Delaware,2009,pre,0.86931764,False,False,False,False,False,False,False,False,False,False,1.00000000,0.78773794
+Florida,main,10,Delaware,2010,transition,0.86931764,False,False,False,False,False,False,False,False,False,False,1.00000000,0.78773794
+Florida,main,10,Delaware,2011,post,0.86931764,False,False,False,False,False,False,False,False,False,False,1.00000000,0.78773794
+Florida,main,10,Delaware,2012,post,0.86931764,True,True,False,False,False,True,True,False,False,False,1.00000000,0.78773794
+Florida,main,10,Delaware,2013,post,0.86931764,True,True,False,False,True,False,False,False,False,True,1.00000000,0.78773794
+Florida,main,10,Delaware,2014,post,0.86931764,True,True,False,True,True,False,False,False,True,False,1.00000000,0.78773794
+Florida,main,10,Delaware,2015,post,0.86931764,True,True,False,True,True,False,False,False,False,False,1.00000000,0.78773794
+Florida,main,26,Michigan,2006,pre,1.61320938,True,False,False,False,False,False,False,False,False,False,0.99978478,0.60406816
+Florida,main,26,Michigan,2007,pre,1.61320938,True,False,False,False,False,False,False,False,False,False,0.99978478,0.60406816
+Florida,main,26,Michigan,2008,pre,1.61320938,True,False,False,False,False,False,False,False,False,False,0.99978478,0.60406816
+Florida,main,26,Michigan,2009,pre,1.61320938,True,False,False,False,False,False,False,False,False,False,0.99978478,0.60406816
+Florida,main,26,Michigan,2010,transition,1.61320938,True,False,False,False,False,False,False,False,False,False,0.99978478,0.60406816
+Florida,main,26,Michigan,2011,post,1.61320938,True,False,False,False,False,False,False,False,False,False,0.99978478,0.60406816
+Florida,main,26,Michigan,2012,post,1.61320938,True,False,False,False,False,False,False,False,False,False,0.99978478,0.60406816
+Florida,main,26,Michigan,2013,post,1.61320938,True,False,False,False,False,False,False,False,False,False,0.99978478,0.60406816
+Florida,main,26,Michigan,2014,post,1.61320938,True,False,False,True,False,False,False,False,True,False,0.99978478,0.60406816
+Florida,main,26,Michigan,2015,post,1.61320938,True,False,False,True,False,False,False,False,False,False,0.99978478,0.60406816
+Florida,main,42,Pennsylvania,2006,pre,1.34489247,False,False,False,False,False,False,False,False,False,False,1.00000000,0.80571679
+Florida,main,42,Pennsylvania,2007,pre,1.34489247,False,False,False,False,False,False,False,False,False,False,1.00000000,0.80571679
+Florida,main,42,Pennsylvania,2008,pre,1.34489247,False,False,False,False,False,False,False,False,False,False,1.00000000,0.80571679
+Florida,main,42,Pennsylvania,2009,pre,1.34489247,False,False,False,False,False,False,False,False,False,False,1.00000000,0.80571679
+Florida,main,42,Pennsylvania,2010,transition,1.34489247,False,False,False,False,False,False,False,False,False,False,1.00000000,0.80571679
+Florida,main,42,Pennsylvania,2011,post,1.34489247,False,False,False,False,False,False,False,False,False,False,1.00000000,0.80571679
+Florida,main,42,Pennsylvania,2012,post,1.34489247,False,False,False,False,False,False,False,False,False,False,1.00000000,0.80571679
+Florida,main,42,Pennsylvania,2013,post,1.34489247,False,False,False,False,False,False,False,False,False,False,1.00000000,0.80571679
+Florida,main,42,Pennsylvania,2014,post,1.34489247,False,False,False,True,True,False,False,False,True,True,1.00000000,0.80571679
+Florida,main,42,Pennsylvania,2015,post,1.34489247,False,False,False,True,True,False,False,False,False,False,1.00000000,0.80571679
+Florida,add_population,10,Delaware,2006,pre,0.99619419,False,False,False,False,False,False,False,False,False,False,1.00000000,0.78773794
+Florida,add_population,10,Delaware,2007,pre,0.99619419,False,False,False,False,False,False,False,False,False,False,1.00000000,0.78773794
+Florida,add_population,10,Delaware,2008,pre,0.99619419,False,False,False,False,False,False,False,False,False,False,1.00000000,0.78773794
+Florida,add_population,10,Delaware,2009,pre,0.99619419,False,False,False,False,False,False,False,False,False,False,1.00000000,0.78773794
+Florida,add_population,10,Delaware,2010,transition,0.99619419,False,False,False,False,False,False,False,False,False,False,1.00000000,0.78773794
+Florida,add_population,10,Delaware,2011,post,0.99619419,False,False,False,False,False,False,False,False,False,False,1.00000000,0.78773794
+Florida,add_population,10,Delaware,2012,post,0.99619419,True,True,False,False,False,True,True,False,False,False,1.00000000,0.78773794
+Florida,add_population,10,Delaware,2013,post,0.99619419,True,True,False,False,True,False,False,False,False,True,1.00000000,0.78773794
+Florida,add_population,10,Delaware,2014,post,0.99619419,True,True,False,True,True,False,False,False,True,False,1.00000000,0.78773794
+Florida,add_population,10,Delaware,2015,post,0.99619419,True,True,False,True,True,False,False,False,False,False,1.00000000,0.78773794
+Florida,add_population,26,Michigan,2006,pre,1.58788936,True,False,False,False,False,False,False,False,False,False,0.99978478,0.60406816
+Florida,add_population,26,Michigan,2007,pre,1.58788936,True,False,False,False,False,False,False,False,False,False,0.99978478,0.60406816
+Florida,add_population,26,Michigan,2008,pre,1.58788936,True,False,False,False,False,False,False,False,False,False,0.99978478,0.60406816
+Florida,add_population,26,Michigan,2009,pre,1.58788936,True,False,False,False,False,False,False,False,False,False,0.99978478,0.60406816
+Florida,add_population,26,Michigan,2010,transition,1.58788936,True,False,False,False,False,False,False,False,False,False,0.99978478,0.60406816
+Florida,add_population,26,Michigan,2011,post,1.58788936,True,False,False,False,False,False,False,False,False,False,0.99978478,0.60406816
+Florida,add_population,26,Michigan,2012,post,1.58788936,True,False,False,False,False,False,False,False,False,False,0.99978478,0.60406816
+Florida,add_population,26,Michigan,2013,post,1.58788936,True,False,False,False,False,False,False,False,False,False,0.99978478,0.60406816
+Florida,add_population,26,Michigan,2014,post,1.58788936,True,False,False,True,False,False,False,False,True,False,0.99978478,0.60406816
+Florida,add_population,26,Michigan,2015,post,1.58788936,True,False,False,True,False,False,False,False,False,False,0.99978478,0.60406816
+Florida,add_population,42,Pennsylvania,2006,pre,1.33075079,False,False,False,False,False,False,False,False,False,False,1.00000000,0.80571679
+Florida,add_population,42,Pennsylvania,2007,pre,1.33075079,False,False,False,False,False,False,False,False,False,False,1.00000000,0.80571679
+Florida,add_population,42,Pennsylvania,2008,pre,1.33075079,False,False,False,False,False,False,False,False,False,False,1.00000000,0.80571679
+Florida,add_population,42,Pennsylvania,2009,pre,1.33075079,False,False,False,False,False,False,False,False,False,False,1.00000000,0.80571679
+Florida,add_population,42,Pennsylvania,2010,transition,1.33075079,False,False,False,False,False,False,False,False,False,False,1.00000000,0.80571679
+Florida,add_population,42,Pennsylvania,2011,post,1.33075079,False,False,False,False,False,False,False,False,False,False,1.00000000,0.80571679
+Florida,add_population,42,Pennsylvania,2012,post,1.33075079,False,False,False,False,False,False,False,False,False,False,1.00000000,0.80571679
+Florida,add_population,42,Pennsylvania,2013,post,1.33075079,False,False,False,False,False,False,False,False,False,False,1.00000000,0.80571679
+Florida,add_population,42,Pennsylvania,2014,post,1.33075079,False,False,False,True,True,False,False,False,True,True,1.00000000,0.80571679
+Florida,add_population,42,Pennsylvania,2015,post,1.33075079,False,False,False,True,True,False,False,False,False,False,1.00000000,0.80571679
+Florida,context_priority,04,Arizona,2006,pre,1.44552758,False,False,False,False,False,False,False,False,False,False,1.00000000,0.91496557
+Florida,context_priority,04,Arizona,2007,pre,1.44552758,False,False,False,False,False,False,False,False,False,False,1.00000000,0.91496557
+Florida,context_priority,04,Arizona,2008,pre,1.44552758,True,False,False,False,False,True,False,False,False,False,1.00000000,0.91496557
+Florida,context_priority,04,Arizona,2009,pre,1.44552758,True,False,False,False,False,False,False,False,False,False,1.00000000,0.91496557
+Florida,context_priority,04,Arizona,2010,transition,1.44552758,True,False,False,False,False,False,False,False,False,False,1.00000000,0.91496557
+Florida,context_priority,04,Arizona,2011,post,1.44552758,True,False,False,False,False,False,False,False,False,False,1.00000000,0.91496557
+Florida,context_priority,04,Arizona,2012,post,1.44552758,True,False,False,False,False,False,False,False,False,False,1.00000000,0.91496557
+Florida,context_priority,04,Arizona,2013,post,1.44552758,True,False,False,False,False,False,False,False,False,False,1.00000000,0.91496557
+Florida,context_priority,04,Arizona,2014,post,1.44552758,True,False,False,False,False,False,False,False,False,False,1.00000000,0.91496557
+Florida,context_priority,04,Arizona,2015,post,1.44552758,True,False,False,False,False,False,False,False,False,False,1.00000000,0.91496557
+Florida,context_priority,10,Delaware,2006,pre,1.30038626,False,False,False,False,False,False,False,False,False,False,1.00000000,0.78773794
+Florida,context_priority,10,Delaware,2007,pre,1.30038626,False,False,False,False,False,False,False,False,False,False,1.00000000,0.78773794
+Florida,context_priority,10,Delaware,2008,pre,1.30038626,False,False,False,False,False,False,False,False,False,False,1.00000000,0.78773794
+Florida,context_priority,10,Delaware,2009,pre,1.30038626,False,False,False,False,False,False,False,False,False,False,1.00000000,0.78773794
+Florida,context_priority,10,Delaware,2010,transition,1.30038626,False,False,False,False,False,False,False,False,False,False,1.00000000,0.78773794
+Florida,context_priority,10,Delaware,2011,post,1.30038626,False,False,False,False,False,False,False,False,False,False,1.00000000,0.78773794
+Florida,context_priority,10,Delaware,2012,post,1.30038626,True,True,False,False,False,True,True,False,False,False,1.00000000,0.78773794
+Florida,context_priority,10,Delaware,2013,post,1.30038626,True,True,False,False,True,False,False,False,False,True,1.00000000,0.78773794
+Florida,context_priority,10,Delaware,2014,post,1.30038626,True,True,False,True,True,False,False,False,True,False,1.00000000,0.78773794
+Florida,context_priority,10,Delaware,2015,post,1.30038626,True,True,False,True,True,False,False,False,False,False,1.00000000,0.78773794
+Florida,context_priority,42,Pennsylvania,2006,pre,1.13248885,False,False,False,False,False,False,False,False,False,False,1.00000000,0.80571679
+Florida,context_priority,42,Pennsylvania,2007,pre,1.13248885,False,False,False,False,False,False,False,False,False,False,1.00000000,0.80571679
+Florida,context_priority,42,Pennsylvania,2008,pre,1.13248885,False,False,False,False,False,False,False,False,False,False,1.00000000,0.80571679
+Florida,context_priority,42,Pennsylvania,2009,pre,1.13248885,False,False,False,False,False,False,False,False,False,False,1.00000000,0.80571679
+Florida,context_priority,42,Pennsylvania,2010,transition,1.13248885,False,False,False,False,False,False,False,False,False,False,1.00000000,0.80571679
+Florida,context_priority,42,Pennsylvania,2011,post,1.13248885,False,False,False,False,False,False,False,False,False,False,1.00000000,0.80571679
+Florida,context_priority,42,Pennsylvania,2012,post,1.13248885,False,False,False,False,False,False,False,False,False,False,1.00000000,0.80571679
+Florida,context_priority,42,Pennsylvania,2013,post,1.13248885,False,False,False,False,False,False,False,False,False,False,1.00000000,0.80571679
+Florida,context_priority,42,Pennsylvania,2014,post,1.13248885,False,False,False,True,True,False,False,False,True,True,1.00000000,0.80571679
+Florida,context_priority,42,Pennsylvania,2015,post,1.13248885,False,False,False,True,True,False,False,False,False,False,1.00000000,0.80571679
+Florida,controls_with_no_post_prescribing_adoption,04,Arizona,2006,pre,1.64191216,False,False,False,False,False,False,False,False,False,False,1.00000000,0.91496557
+Florida,controls_with_no_post_prescribing_adoption,04,Arizona,2007,pre,1.64191216,False,False,False,False,False,False,False,False,False,False,1.00000000,0.91496557
+Florida,controls_with_no_post_prescribing_adoption,04,Arizona,2008,pre,1.64191216,True,False,False,False,False,True,False,False,False,False,1.00000000,0.91496557
+Florida,controls_with_no_post_prescribing_adoption,04,Arizona,2009,pre,1.64191216,True,False,False,False,False,False,False,False,False,False,1.00000000,0.91496557
+Florida,controls_with_no_post_prescribing_adoption,04,Arizona,2010,transition,1.64191216,True,False,False,False,False,False,False,False,False,False,1.00000000,0.91496557
+Florida,controls_with_no_post_prescribing_adoption,04,Arizona,2011,post,1.64191216,True,False,False,False,False,False,False,False,False,False,1.00000000,0.91496557
+Florida,controls_with_no_post_prescribing_adoption,04,Arizona,2012,post,1.64191216,True,False,False,False,False,False,False,False,False,False,1.00000000,0.91496557
+Florida,controls_with_no_post_prescribing_adoption,04,Arizona,2013,post,1.64191216,True,False,False,False,False,False,False,False,False,False,1.00000000,0.91496557
+Florida,controls_with_no_post_prescribing_adoption,04,Arizona,2014,post,1.64191216,True,False,False,False,False,False,False,False,False,False,1.00000000,0.91496557
+Florida,controls_with_no_post_prescribing_adoption,04,Arizona,2015,post,1.64191216,True,False,False,False,False,False,False,False,False,False,1.00000000,0.91496557
+Florida,controls_with_no_post_prescribing_adoption,26,Michigan,2006,pre,1.61320938,True,False,False,False,False,False,False,False,False,False,0.99978478,0.60406816
+Florida,controls_with_no_post_prescribing_adoption,26,Michigan,2007,pre,1.61320938,True,False,False,False,False,False,False,False,False,False,0.99978478,0.60406816
+Florida,controls_with_no_post_prescribing_adoption,26,Michigan,2008,pre,1.61320938,True,False,False,False,False,False,False,False,False,False,0.99978478,0.60406816
+Florida,controls_with_no_post_prescribing_adoption,26,Michigan,2009,pre,1.61320938,True,False,False,False,False,False,False,False,False,False,0.99978478,0.60406816
+Florida,controls_with_no_post_prescribing_adoption,26,Michigan,2010,transition,1.61320938,True,False,False,False,False,False,False,False,False,False,0.99978478,0.60406816
+Florida,controls_with_no_post_prescribing_adoption,26,Michigan,2011,post,1.61320938,True,False,False,False,False,False,False,False,False,False,0.99978478,0.60406816
+Florida,controls_with_no_post_prescribing_adoption,26,Michigan,2012,post,1.61320938,True,False,False,False,False,False,False,False,False,False,0.99978478,0.60406816
+Florida,controls_with_no_post_prescribing_adoption,26,Michigan,2013,post,1.61320938,True,False,False,False,False,False,False,False,False,False,0.99978478,0.60406816
+Florida,controls_with_no_post_prescribing_adoption,26,Michigan,2014,post,1.61320938,True,False,False,True,False,False,False,False,True,False,0.99978478,0.60406816
+Florida,controls_with_no_post_prescribing_adoption,26,Michigan,2015,post,1.61320938,True,False,False,True,False,False,False,False,False,False,0.99978478,0.60406816
+Florida,controls_with_no_post_prescribing_adoption,42,Pennsylvania,2006,pre,1.34489247,False,False,False,False,False,False,False,False,False,False,1.00000000,0.80571679
+Florida,controls_with_no_post_prescribing_adoption,42,Pennsylvania,2007,pre,1.34489247,False,False,False,False,False,False,False,False,False,False,1.00000000,0.80571679
+Florida,controls_with_no_post_prescribing_adoption,42,Pennsylvania,2008,pre,1.34489247,False,False,False,False,False,False,False,False,False,False,1.00000000,0.80571679
+Florida,controls_with_no_post_prescribing_adoption,42,Pennsylvania,2009,pre,1.34489247,False,False,False,False,False,False,False,False,False,False,1.00000000,0.80571679
+Florida,controls_with_no_post_prescribing_adoption,42,Pennsylvania,2010,transition,1.34489247,False,False,False,False,False,False,False,False,False,False,1.00000000,0.80571679
+Florida,controls_with_no_post_prescribing_adoption,42,Pennsylvania,2011,post,1.34489247,False,False,False,False,False,False,False,False,False,False,1.00000000,0.80571679
+Florida,controls_with_no_post_prescribing_adoption,42,Pennsylvania,2012,post,1.34489247,False,False,False,False,False,False,False,False,False,False,1.00000000,0.80571679
+Florida,controls_with_no_post_prescribing_adoption,42,Pennsylvania,2013,post,1.34489247,False,False,False,False,False,False,False,False,False,False,1.00000000,0.80571679
+Florida,controls_with_no_post_prescribing_adoption,42,Pennsylvania,2014,post,1.34489247,False,False,False,True,True,False,False,False,True,True,1.00000000,0.80571679
+Florida,controls_with_no_post_prescribing_adoption,42,Pennsylvania,2015,post,1.34489247,False,False,False,True,True,False,False,False,False,False,1.00000000,0.80571679
+Florida,controls_with_no_post_tracked_adoption,04,Arizona,2006,pre,1.64191216,False,False,False,False,False,False,False,False,False,False,1.00000000,0.91496557
+Florida,controls_with_no_post_tracked_adoption,04,Arizona,2007,pre,1.64191216,False,False,False,False,False,False,False,False,False,False,1.00000000,0.91496557
+Florida,controls_with_no_post_tracked_adoption,04,Arizona,2008,pre,1.64191216,True,False,False,False,False,True,False,False,False,False,1.00000000,0.91496557
+Florida,controls_with_no_post_tracked_adoption,04,Arizona,2009,pre,1.64191216,True,False,False,False,False,False,False,False,False,False,1.00000000,0.91496557
+Florida,controls_with_no_post_tracked_adoption,04,Arizona,2010,transition,1.64191216,True,False,False,False,False,False,False,False,False,False,1.00000000,0.91496557
+Florida,controls_with_no_post_tracked_adoption,04,Arizona,2011,post,1.64191216,True,False,False,False,False,False,False,False,False,False,1.00000000,0.91496557
+Florida,controls_with_no_post_tracked_adoption,04,Arizona,2012,post,1.64191216,True,False,False,False,False,False,False,False,False,False,1.00000000,0.91496557
+Florida,controls_with_no_post_tracked_adoption,04,Arizona,2013,post,1.64191216,True,False,False,False,False,False,False,False,False,False,1.00000000,0.91496557
+Florida,controls_with_no_post_tracked_adoption,04,Arizona,2014,post,1.64191216,True,False,False,False,False,False,False,False,False,False,1.00000000,0.91496557
+Florida,controls_with_no_post_tracked_adoption,04,Arizona,2015,post,1.64191216,True,False,False,False,False,False,False,False,False,False,1.00000000,0.91496557
+Florida,controls_with_no_post_tracked_adoption,29,Missouri,2006,pre,2.14582261,False,False,False,False,False,False,False,False,False,False,0.99718666,0.52229088
+Florida,controls_with_no_post_tracked_adoption,29,Missouri,2007,pre,2.14582261,False,False,False,False,False,False,False,False,False,False,0.99718666,0.52229088
+Florida,controls_with_no_post_tracked_adoption,29,Missouri,2008,pre,2.14582261,False,False,False,False,False,False,False,False,False,False,0.99718666,0.52229088
+Florida,controls_with_no_post_tracked_adoption,29,Missouri,2009,pre,2.14582261,False,False,False,False,False,False,False,False,False,False,0.99718666,0.52229088
+Florida,controls_with_no_post_tracked_adoption,29,Missouri,2010,transition,2.14582261,False,False,False,False,False,False,False,False,False,False,0.99718666,0.52229088
+Florida,controls_with_no_post_tracked_adoption,29,Missouri,2011,post,2.14582261,False,False,False,False,False,False,False,False,False,False,0.99718666,0.52229088
+Florida,controls_with_no_post_tracked_adoption,29,Missouri,2012,post,2.14582261,False,False,False,False,False,False,False,False,False,False,0.99718666,0.52229088
+Florida,controls_with_no_post_tracked_adoption,29,Missouri,2013,post,2.14582261,False,False,False,False,False,False,False,False,False,False,0.99718666,0.52229088
+Florida,controls_with_no_post_tracked_adoption,29,Missouri,2014,post,2.14582261,False,False,False,False,False,False,False,False,False,False,0.99718666,0.52229088
+Florida,controls_with_no_post_tracked_adoption,29,Missouri,2015,post,2.14582261,False,False,False,False,False,False,False,False,False,False,0.99718666,0.52229088
+Florida,controls_with_no_post_tracked_adoption,35,New Mexico,2006,pre,1.80468863,True,False,False,True,False,False,False,False,False,False,0.99480656,0.69485362
+Florida,controls_with_no_post_tracked_adoption,35,New Mexico,2007,pre,1.80468863,True,False,False,True,True,False,False,False,False,True,0.99480656,0.69485362
+Florida,controls_with_no_post_tracked_adoption,35,New Mexico,2008,pre,1.80468863,True,False,False,True,True,False,False,False,False,False,0.99480656,0.69485362
+Florida,controls_with_no_post_tracked_adoption,35,New Mexico,2009,pre,1.80468863,True,False,False,True,True,False,False,False,False,False,0.99480656,0.69485362
+Florida,controls_with_no_post_tracked_adoption,35,New Mexico,2010,transition,1.80468863,True,False,False,True,True,False,False,False,False,False,0.99480656,0.69485362
+Florida,controls_with_no_post_tracked_adoption,35,New Mexico,2011,post,1.80468863,True,False,False,True,True,False,False,False,False,False,0.99480656,0.69485362
+Florida,controls_with_no_post_tracked_adoption,35,New Mexico,2012,post,1.80468863,True,False,False,True,True,False,False,False,False,False,0.99480656,0.69485362
+Florida,controls_with_no_post_tracked_adoption,35,New Mexico,2013,post,1.80468863,True,False,False,True,True,False,False,False,False,False,0.99480656,0.69485362
+Florida,controls_with_no_post_tracked_adoption,35,New Mexico,2014,post,1.80468863,True,False,False,True,True,False,False,False,False,False,0.99480656,0.69485362
+Florida,controls_with_no_post_tracked_adoption,35,New Mexico,2015,post,1.80468863,True,False,False,True,True,False,False,False,False,False,0.99480656,0.69485362
+Washington,main,23,Maine,2006,pre,1.28972105,True,False,False,False,False,False,False,False,False,False,1.00000000,0.55713491
+Washington,main,23,Maine,2007,pre,1.28972105,True,False,False,False,False,False,False,False,False,False,1.00000000,0.55713491
+Washington,main,23,Maine,2008,pre,1.28972105,True,False,False,False,False,False,False,False,False,False,1.00000000,0.55713491
+Washington,main,23,Maine,2009,pre,1.28972105,True,False,False,False,False,False,False,False,False,False,1.00000000,0.55713491
+Washington,main,23,Maine,2010,pre,1.28972105,True,False,False,False,False,False,False,False,False,False,1.00000000,0.55713491
+Washington,main,23,Maine,2011,pre,1.28972105,True,False,False,False,False,False,False,False,False,False,1.00000000,0.55713491
+Washington,main,23,Maine,2012,transition,1.28972105,True,False,False,False,False,False,False,False,False,False,1.00000000,0.55713491
+Washington,main,23,Maine,2013,post,1.28972105,True,False,False,False,False,False,False,False,False,False,1.00000000,0.55713491
+Washington,main,23,Maine,2014,post,1.28972105,True,False,False,True,False,False,False,False,True,False,1.00000000,0.55713491
+Washington,main,23,Maine,2015,post,1.28972105,True,False,False,True,False,False,False,False,False,False,1.00000000,0.55713491
+Washington,main,45,South Carolina,2006,pre,1.27296531,False,False,False,False,False,False,False,False,False,False,1.00000000,0.63583821
+Washington,main,45,South Carolina,2007,pre,1.27296531,False,False,False,False,False,False,False,False,False,False,1.00000000,0.63583821
+Washington,main,45,South Carolina,2008,pre,1.27296531,True,False,False,False,False,True,False,False,False,False,1.00000000,0.63583821
+Washington,main,45,South Carolina,2009,pre,1.27296531,True,False,False,False,False,False,False,False,False,False,1.00000000,0.63583821
+Washington,main,45,South Carolina,2010,pre,1.27296531,True,False,False,False,False,False,False,False,False,False,1.00000000,0.63583821
+Washington,main,45,South Carolina,2011,pre,1.27296531,True,False,False,False,False,False,False,False,False,False,1.00000000,0.63583821
+Washington,main,45,South Carolina,2012,transition,1.27296531,True,False,False,False,False,False,False,False,False,False,1.00000000,0.63583821
+Washington,main,45,South Carolina,2013,post,1.27296531,True,False,False,False,False,False,False,False,False,False,1.00000000,0.63583821
+Washington,main,45,South Carolina,2014,post,1.27296531,True,False,False,False,False,False,False,False,False,False,1.00000000,0.63583821
+Washington,main,45,South Carolina,2015,post,1.27296531,True,False,False,True,False,False,False,False,True,False,1.00000000,0.63583821
+Washington,main,49,Utah,2006,pre,1.37963061,True,False,False,False,False,True,False,False,False,False,0.99904455,0.56032076
+Washington,main,49,Utah,2007,pre,1.37963061,True,False,False,False,False,False,False,False,False,False,0.99904455,0.56032076
+Washington,main,49,Utah,2008,pre,1.37963061,True,False,False,False,False,False,False,False,False,False,0.99904455,0.56032076
+Washington,main,49,Utah,2009,pre,1.37963061,True,False,False,False,False,False,False,False,False,False,0.99904455,0.56032076
+Washington,main,49,Utah,2010,pre,1.37963061,True,False,False,False,False,False,False,False,False,False,0.99904455,0.56032076
+Washington,main,49,Utah,2011,pre,1.37963061,True,False,False,False,False,False,False,False,False,False,0.99904455,0.56032076
+Washington,main,49,Utah,2012,transition,1.37963061,True,False,False,False,False,False,False,False,False,False,0.99904455,0.56032076
+Washington,main,49,Utah,2013,post,1.37963061,True,False,False,False,False,False,False,False,False,False,0.99904455,0.56032076
+Washington,main,49,Utah,2014,post,1.37963061,True,False,False,True,True,False,False,False,True,True,0.99904455,0.56032076
+Washington,main,49,Utah,2015,post,1.37963061,True,False,False,True,True,False,False,False,False,False,0.99904455,0.56032076
+Washington,add_population,23,Maine,2006,pre,1.32096946,True,False,False,False,False,False,False,False,False,False,1.00000000,0.55713491
+Washington,add_population,23,Maine,2007,pre,1.32096946,True,False,False,False,False,False,False,False,False,False,1.00000000,0.55713491
+Washington,add_population,23,Maine,2008,pre,1.32096946,True,False,False,False,False,False,False,False,False,False,1.00000000,0.55713491
+Washington,add_population,23,Maine,2009,pre,1.32096946,True,False,False,False,False,False,False,False,False,False,1.00000000,0.55713491
+Washington,add_population,23,Maine,2010,pre,1.32096946,True,False,False,False,False,False,False,False,False,False,1.00000000,0.55713491
+Washington,add_population,23,Maine,2011,pre,1.32096946,True,False,False,False,False,False,False,False,False,False,1.00000000,0.55713491
+Washington,add_population,23,Maine,2012,transition,1.32096946,True,False,False,False,False,False,False,False,False,False,1.00000000,0.55713491
+Washington,add_population,23,Maine,2013,post,1.32096946,True,False,False,False,False,False,False,False,False,False,1.00000000,0.55713491
+Washington,add_population,23,Maine,2014,post,1.32096946,True,False,False,True,False,False,False,False,True,False,1.00000000,0.55713491
+Washington,add_population,23,Maine,2015,post,1.32096946,True,False,False,True,False,False,False,False,False,False,1.00000000,0.55713491
+Washington,add_population,45,South Carolina,2006,pre,1.24796924,False,False,False,False,False,False,False,False,False,False,1.00000000,0.63583821
+Washington,add_population,45,South Carolina,2007,pre,1.24796924,False,False,False,False,False,False,False,False,False,False,1.00000000,0.63583821
+Washington,add_population,45,South Carolina,2008,pre,1.24796924,True,False,False,False,False,True,False,False,False,False,1.00000000,0.63583821
+Washington,add_population,45,South Carolina,2009,pre,1.24796924,True,False,False,False,False,False,False,False,False,False,1.00000000,0.63583821
+Washington,add_population,45,South Carolina,2010,pre,1.24796924,True,False,False,False,False,False,False,False,False,False,1.00000000,0.63583821
+Washington,add_population,45,South Carolina,2011,pre,1.24796924,True,False,False,False,False,False,False,False,False,False,1.00000000,0.63583821
+Washington,add_population,45,South Carolina,2012,transition,1.24796924,True,False,False,False,False,False,False,False,False,False,1.00000000,0.63583821
+Washington,add_population,45,South Carolina,2013,post,1.24796924,True,False,False,False,False,False,False,False,False,False,1.00000000,0.63583821
+Washington,add_population,45,South Carolina,2014,post,1.24796924,True,False,False,False,False,False,False,False,False,False,1.00000000,0.63583821
+Washington,add_population,45,South Carolina,2015,post,1.24796924,True,False,False,True,False,False,False,False,True,False,1.00000000,0.63583821
+Washington,add_population,49,Utah,2006,pre,1.37123779,True,False,False,False,False,True,False,False,False,False,0.99904455,0.56032076
+Washington,add_population,49,Utah,2007,pre,1.37123779,True,False,False,False,False,False,False,False,False,False,0.99904455,0.56032076
+Washington,add_population,49,Utah,2008,pre,1.37123779,True,False,False,False,False,False,False,False,False,False,0.99904455,0.56032076
+Washington,add_population,49,Utah,2009,pre,1.37123779,True,False,False,False,False,False,False,False,False,False,0.99904455,0.56032076
+Washington,add_population,49,Utah,2010,pre,1.37123779,True,False,False,False,False,False,False,False,False,False,0.99904455,0.56032076
+Washington,add_population,49,Utah,2011,pre,1.37123779,True,False,False,False,False,False,False,False,False,False,0.99904455,0.56032076
+Washington,add_population,49,Utah,2012,transition,1.37123779,True,False,False,False,False,False,False,False,False,False,0.99904455,0.56032076
+Washington,add_population,49,Utah,2013,post,1.37123779,True,False,False,False,False,False,False,False,False,False,0.99904455,0.56032076
+Washington,add_population,49,Utah,2014,post,1.37123779,True,False,False,True,True,False,False,False,True,True,0.99904455,0.56032076
+Washington,add_population,49,Utah,2015,post,1.37123779,True,False,False,True,True,False,False,False,False,False,0.99904455,0.56032076
+Washington,context_priority,29,Missouri,2006,pre,1.21538764,False,False,False,False,False,False,False,False,False,False,0.99687385,0.52229088
+Washington,context_priority,29,Missouri,2007,pre,1.21538764,False,False,False,False,False,False,False,False,False,False,0.99687385,0.52229088
+Washington,context_priority,29,Missouri,2008,pre,1.21538764,False,False,False,False,False,False,False,False,False,False,0.99687385,0.52229088
+Washington,context_priority,29,Missouri,2009,pre,1.21538764,False,False,False,False,False,False,False,False,False,False,0.99687385,0.52229088
+Washington,context_priority,29,Missouri,2010,pre,1.21538764,False,False,False,False,False,False,False,False,False,False,0.99687385,0.52229088
+Washington,context_priority,29,Missouri,2011,pre,1.21538764,False,False,False,False,False,False,False,False,False,False,0.99687385,0.52229088
+Washington,context_priority,29,Missouri,2012,transition,1.21538764,False,False,False,False,False,False,False,False,False,False,0.99687385,0.52229088
+Washington,context_priority,29,Missouri,2013,post,1.21538764,False,False,False,False,False,False,False,False,False,False,0.99687385,0.52229088
+Washington,context_priority,29,Missouri,2014,post,1.21538764,False,False,False,False,False,False,False,False,False,False,0.99687385,0.52229088
+Washington,context_priority,29,Missouri,2015,post,1.21538764,False,False,False,False,False,False,False,False,False,False,0.99687385,0.52229088
+Washington,context_priority,45,South Carolina,2006,pre,1.23624762,False,False,False,False,False,False,False,False,False,False,1.00000000,0.63583821
+Washington,context_priority,45,South Carolina,2007,pre,1.23624762,False,False,False,False,False,False,False,False,False,False,1.00000000,0.63583821
+Washington,context_priority,45,South Carolina,2008,pre,1.23624762,True,False,False,False,False,True,False,False,False,False,1.00000000,0.63583821
+Washington,context_priority,45,South Carolina,2009,pre,1.23624762,True,False,False,False,False,False,False,False,False,False,1.00000000,0.63583821
+Washington,context_priority,45,South Carolina,2010,pre,1.23624762,True,False,False,False,False,False,False,False,False,False,1.00000000,0.63583821
+Washington,context_priority,45,South Carolina,2011,pre,1.23624762,True,False,False,False,False,False,False,False,False,False,1.00000000,0.63583821
+Washington,context_priority,45,South Carolina,2012,transition,1.23624762,True,False,False,False,False,False,False,False,False,False,1.00000000,0.63583821
+Washington,context_priority,45,South Carolina,2013,post,1.23624762,True,False,False,False,False,False,False,False,False,False,1.00000000,0.63583821
+Washington,context_priority,45,South Carolina,2014,post,1.23624762,True,False,False,False,False,False,False,False,False,False,1.00000000,0.63583821
+Washington,context_priority,45,South Carolina,2015,post,1.23624762,True,False,False,True,False,False,False,False,True,False,1.00000000,0.63583821
+Washington,context_priority,49,Utah,2006,pre,1.32992947,True,False,False,False,False,True,False,False,False,False,0.99904455,0.56032076
+Washington,context_priority,49,Utah,2007,pre,1.32992947,True,False,False,False,False,False,False,False,False,False,0.99904455,0.56032076
+Washington,context_priority,49,Utah,2008,pre,1.32992947,True,False,False,False,False,False,False,False,False,False,0.99904455,0.56032076
+Washington,context_priority,49,Utah,2009,pre,1.32992947,True,False,False,False,False,False,False,False,False,False,0.99904455,0.56032076
+Washington,context_priority,49,Utah,2010,pre,1.32992947,True,False,False,False,False,False,False,False,False,False,0.99904455,0.56032076
+Washington,context_priority,49,Utah,2011,pre,1.32992947,True,False,False,False,False,False,False,False,False,False,0.99904455,0.56032076
+Washington,context_priority,49,Utah,2012,transition,1.32992947,True,False,False,False,False,False,False,False,False,False,0.99904455,0.56032076
+Washington,context_priority,49,Utah,2013,post,1.32992947,True,False,False,False,False,False,False,False,False,False,0.99904455,0.56032076
+Washington,context_priority,49,Utah,2014,post,1.32992947,True,False,False,True,True,False,False,False,True,True,0.99904455,0.56032076
+Washington,context_priority,49,Utah,2015,post,1.32992947,True,False,False,True,True,False,False,False,False,False,0.99904455,0.56032076
+Washington,controls_with_no_post_prescribing_adoption,23,Maine,2006,pre,1.28972105,True,False,False,False,False,False,False,False,False,False,1.00000000,0.55713491
+Washington,controls_with_no_post_prescribing_adoption,23,Maine,2007,pre,1.28972105,True,False,False,False,False,False,False,False,False,False,1.00000000,0.55713491
+Washington,controls_with_no_post_prescribing_adoption,23,Maine,2008,pre,1.28972105,True,False,False,False,False,False,False,False,False,False,1.00000000,0.55713491
+Washington,controls_with_no_post_prescribing_adoption,23,Maine,2009,pre,1.28972105,True,False,False,False,False,False,False,False,False,False,1.00000000,0.55713491
+Washington,controls_with_no_post_prescribing_adoption,23,Maine,2010,pre,1.28972105,True,False,False,False,False,False,False,False,False,False,1.00000000,0.55713491
+Washington,controls_with_no_post_prescribing_adoption,23,Maine,2011,pre,1.28972105,True,False,False,False,False,False,False,False,False,False,1.00000000,0.55713491
+Washington,controls_with_no_post_prescribing_adoption,23,Maine,2012,transition,1.28972105,True,False,False,False,False,False,False,False,False,False,1.00000000,0.55713491
+Washington,controls_with_no_post_prescribing_adoption,23,Maine,2013,post,1.28972105,True,False,False,False,False,False,False,False,False,False,1.00000000,0.55713491
+Washington,controls_with_no_post_prescribing_adoption,23,Maine,2014,post,1.28972105,True,False,False,True,False,False,False,False,True,False,1.00000000,0.55713491
+Washington,controls_with_no_post_prescribing_adoption,23,Maine,2015,post,1.28972105,True,False,False,True,False,False,False,False,False,False,1.00000000,0.55713491
+Washington,controls_with_no_post_prescribing_adoption,45,South Carolina,2006,pre,1.27296531,False,False,False,False,False,False,False,False,False,False,1.00000000,0.63583821
+Washington,controls_with_no_post_prescribing_adoption,45,South Carolina,2007,pre,1.27296531,False,False,False,False,False,False,False,False,False,False,1.00000000,0.63583821
+Washington,controls_with_no_post_prescribing_adoption,45,South Carolina,2008,pre,1.27296531,True,False,False,False,False,True,False,False,False,False,1.00000000,0.63583821
+Washington,controls_with_no_post_prescribing_adoption,45,South Carolina,2009,pre,1.27296531,True,False,False,False,False,False,False,False,False,False,1.00000000,0.63583821
+Washington,controls_with_no_post_prescribing_adoption,45,South Carolina,2010,pre,1.27296531,True,False,False,False,False,False,False,False,False,False,1.00000000,0.63583821
+Washington,controls_with_no_post_prescribing_adoption,45,South Carolina,2011,pre,1.27296531,True,False,False,False,False,False,False,False,False,False,1.00000000,0.63583821
+Washington,controls_with_no_post_prescribing_adoption,45,South Carolina,2012,transition,1.27296531,True,False,False,False,False,False,False,False,False,False,1.00000000,0.63583821
+Washington,controls_with_no_post_prescribing_adoption,45,South Carolina,2013,post,1.27296531,True,False,False,False,False,False,False,False,False,False,1.00000000,0.63583821
+Washington,controls_with_no_post_prescribing_adoption,45,South Carolina,2014,post,1.27296531,True,False,False,False,False,False,False,False,False,False,1.00000000,0.63583821
+Washington,controls_with_no_post_prescribing_adoption,45,South Carolina,2015,post,1.27296531,True,False,False,True,False,False,False,False,True,False,1.00000000,0.63583821
+Washington,controls_with_no_post_prescribing_adoption,49,Utah,2006,pre,1.37963061,True,False,False,False,False,True,False,False,False,False,0.99904455,0.56032076
+Washington,controls_with_no_post_prescribing_adoption,49,Utah,2007,pre,1.37963061,True,False,False,False,False,False,False,False,False,False,0.99904455,0.56032076
+Washington,controls_with_no_post_prescribing_adoption,49,Utah,2008,pre,1.37963061,True,False,False,False,False,False,False,False,False,False,0.99904455,0.56032076
+Washington,controls_with_no_post_prescribing_adoption,49,Utah,2009,pre,1.37963061,True,False,False,False,False,False,False,False,False,False,0.99904455,0.56032076
+Washington,controls_with_no_post_prescribing_adoption,49,Utah,2010,pre,1.37963061,True,False,False,False,False,False,False,False,False,False,0.99904455,0.56032076
+Washington,controls_with_no_post_prescribing_adoption,49,Utah,2011,pre,1.37963061,True,False,False,False,False,False,False,False,False,False,0.99904455,0.56032076
+Washington,controls_with_no_post_prescribing_adoption,49,Utah,2012,transition,1.37963061,True,False,False,False,False,False,False,False,False,False,0.99904455,0.56032076
+Washington,controls_with_no_post_prescribing_adoption,49,Utah,2013,post,1.37963061,True,False,False,False,False,False,False,False,False,False,0.99904455,0.56032076
+Washington,controls_with_no_post_prescribing_adoption,49,Utah,2014,post,1.37963061,True,False,False,True,True,False,False,False,True,True,0.99904455,0.56032076
+Washington,controls_with_no_post_prescribing_adoption,49,Utah,2015,post,1.37963061,True,False,False,True,True,False,False,False,False,False,0.99904455,0.56032076
+Washington,controls_with_no_post_tracked_adoption,04,Arizona,2006,pre,1.65051385,False,False,False,False,False,False,False,False,False,False,1.00000000,0.91496557
+Washington,controls_with_no_post_tracked_adoption,04,Arizona,2007,pre,1.65051385,False,False,False,False,False,False,False,False,False,False,1.00000000,0.91496557
+Washington,controls_with_no_post_tracked_adoption,04,Arizona,2008,pre,1.65051385,True,False,False,False,False,True,False,False,False,False,1.00000000,0.91496557
+Washington,controls_with_no_post_tracked_adoption,04,Arizona,2009,pre,1.65051385,True,False,False,False,False,False,False,False,False,False,1.00000000,0.91496557
+Washington,controls_with_no_post_tracked_adoption,04,Arizona,2010,pre,1.65051385,True,False,False,False,False,False,False,False,False,False,1.00000000,0.91496557
+Washington,controls_with_no_post_tracked_adoption,04,Arizona,2011,pre,1.65051385,True,False,False,False,False,False,False,False,False,False,1.00000000,0.91496557
+Washington,controls_with_no_post_tracked_adoption,04,Arizona,2012,transition,1.65051385,True,False,False,False,False,False,False,False,False,False,1.00000000,0.91496557
+Washington,controls_with_no_post_tracked_adoption,04,Arizona,2013,post,1.65051385,True,False,False,False,False,False,False,False,False,False,1.00000000,0.91496557
+Washington,controls_with_no_post_tracked_adoption,04,Arizona,2014,post,1.65051385,True,False,False,False,False,False,False,False,False,False,1.00000000,0.91496557
+Washington,controls_with_no_post_tracked_adoption,04,Arizona,2015,post,1.65051385,True,False,False,False,False,False,False,False,False,False,1.00000000,0.91496557
+Washington,controls_with_no_post_tracked_adoption,29,Missouri,2006,pre,1.40592554,False,False,False,False,False,False,False,False,False,False,0.99687385,0.52229088
+Washington,controls_with_no_post_tracked_adoption,29,Missouri,2007,pre,1.40592554,False,False,False,False,False,False,False,False,False,False,0.99687385,0.52229088
+Washington,controls_with_no_post_tracked_adoption,29,Missouri,2008,pre,1.40592554,False,False,False,False,False,False,False,False,False,False,0.99687385,0.52229088
+Washington,controls_with_no_post_tracked_adoption,29,Missouri,2009,pre,1.40592554,False,False,False,False,False,False,False,False,False,False,0.99687385,0.52229088
+Washington,controls_with_no_post_tracked_adoption,29,Missouri,2010,pre,1.40592554,False,False,False,False,False,False,False,False,False,False,0.99687385,0.52229088
+Washington,controls_with_no_post_tracked_adoption,29,Missouri,2011,pre,1.40592554,False,False,False,False,False,False,False,False,False,False,0.99687385,0.52229088
+Washington,controls_with_no_post_tracked_adoption,29,Missouri,2012,transition,1.40592554,False,False,False,False,False,False,False,False,False,False,0.99687385,0.52229088
+Washington,controls_with_no_post_tracked_adoption,29,Missouri,2013,post,1.40592554,False,False,False,False,False,False,False,False,False,False,0.99687385,0.52229088
+Washington,controls_with_no_post_tracked_adoption,29,Missouri,2014,post,1.40592554,False,False,False,False,False,False,False,False,False,False,0.99687385,0.52229088
+Washington,controls_with_no_post_tracked_adoption,29,Missouri,2015,post,1.40592554,False,False,False,False,False,False,False,False,False,False,0.99687385,0.52229088
+Washington,controls_with_no_post_tracked_adoption,35,New Mexico,2006,pre,1.70754076,True,False,False,True,False,False,False,False,False,False,0.99480656,0.69485362
+Washington,controls_with_no_post_tracked_adoption,35,New Mexico,2007,pre,1.70754076,True,False,False,True,True,False,False,False,False,True,0.99480656,0.69485362
+Washington,controls_with_no_post_tracked_adoption,35,New Mexico,2008,pre,1.70754076,True,False,False,True,True,False,False,False,False,False,0.99480656,0.69485362
+Washington,controls_with_no_post_tracked_adoption,35,New Mexico,2009,pre,1.70754076,True,False,False,True,True,False,False,False,False,False,0.99480656,0.69485362
+Washington,controls_with_no_post_tracked_adoption,35,New Mexico,2010,pre,1.70754076,True,False,False,True,True,False,False,False,False,False,0.99480656,0.69485362
+Washington,controls_with_no_post_tracked_adoption,35,New Mexico,2011,pre,1.70754076,True,False,False,True,True,False,False,False,False,False,0.99480656,0.69485362
+Washington,controls_with_no_post_tracked_adoption,35,New Mexico,2012,transition,1.70754076,True,False,False,True,True,False,False,False,False,False,0.99480656,0.69485362
+Washington,controls_with_no_post_tracked_adoption,35,New Mexico,2013,post,1.70754076,True,False,False,True,True,False,False,False,False,False,0.99480656,0.69485362
+Washington,controls_with_no_post_tracked_adoption,35,New Mexico,2014,post,1.70754076,True,False,False,True,True,False,False,False,False,False,0.99480656,0.69485362
+Washington,controls_with_no_post_tracked_adoption,35,New Mexico,2015,post,1.70754076,True,False,False,True,True,False,False,False,False,False,0.99480656,0.69485362

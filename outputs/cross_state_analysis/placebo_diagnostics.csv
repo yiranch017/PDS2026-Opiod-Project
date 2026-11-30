@@ -1,0 +1,9 @@
+treated_state,treated_fips,outcome,unit,intervention_year,control_fips,control_states,placebo_first_post_year,placebo_pre_start_year,placebo_pre_end_year,placebo_post_end_year,last_four_pre_years,placebo_did,real_two_year_pre_mean_gap,real_two_year_post_mean_gap,real_two_year_did
+Florida,12,base_weight_g_per_person,grams per resident,2010,"10, 42, 26","Delaware, Pennsylvania, Michigan",2008,2006,2007,2009,True,0.08073581,0.16131306,0.01686418,-0.14444888
+Florida,12,deaths_unintentional_per_100k,"deaths per 100,000 residents",2010,"10, 42, 26","Delaware, Pennsylvania, Michigan",2008,2006,2007,2009,True,-0.16632574,2.12304622,-1.62023915,-3.74328536
+Washington,53,base_weight_g_per_person,grams per resident,2012,"45, 23, 49","South Carolina, Maine, Utah",2008,2006,2007,2009,False,-0.00846591,-0.03460141,-0.07211441,-0.03751300
+Washington,53,base_weight_g_per_person,grams per resident,2012,"45, 23, 49","South Carolina, Maine, Utah",2009,2007,2008,2010,False,-0.03806313,-0.03460141,-0.07211441,-0.03751300
+Washington,53,base_weight_g_per_person,grams per resident,2012,"45, 23, 49","South Carolina, Maine, Utah",2010,2008,2009,2011,True,-0.05631143,-0.03460141,-0.07211441,-0.03751300
+Washington,53,deaths_unintentional_per_100k,"deaths per 100,000 residents",2012,"45, 23, 49","South Carolina, Maine, Utah",2008,2006,2007,2009,False,-1.06331085,0.56303043,-1.50354095,-2.06657138
+Washington,53,deaths_unintentional_per_100k,"deaths per 100,000 residents",2012,"45, 23, 49","South Carolina, Maine, Utah",2009,2007,2008,2010,False,-1.99563274,0.56303043,-1.50354095,-2.06657138
+Washington,53,deaths_unintentional_per_100k,"deaths per 100,000 residents",2012,"45, 23, 49","South Carolina, Maine, Utah",2010,2008,2009,2011,True,-1.15238815,0.56303043,-1.50354095,-2.06657138

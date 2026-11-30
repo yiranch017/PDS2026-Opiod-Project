@@ -12,3 +12,6 @@ outputs/*
 !outputs/state_context/
 *.log
 !outputs/florida_analysis/
+!outputs/washington_analysis/
+outputs/washington_analysis/washington_*
+!outputs/cross_state_analysis/
