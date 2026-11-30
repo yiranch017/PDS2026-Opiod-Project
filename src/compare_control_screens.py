@@ -12,6 +12,18 @@ from analyze_policy import (
 )
 
 
+SCREEN_SCORES = {
+    "main": "score",
+    "add_population": "score_with_population",
+    "context_priority": "score_context_priority",
+}
+SCREEN_LABELS = {
+    "main": "PR #8 baseline",
+    "add_population": "Add population",
+    "context_priority": "50% state context",
+}
+
+
 def compare_screens(ranking, context, treated, intervention):
     """Keep the PR #8 eligibility screen and vary only the ranking features and weights."""
     eligible = ranking.index[ranking.score.notna()]
@@ -33,6 +45,17 @@ def compare_screens(ranking, context, treated, intervention):
     ranking["score_with_population"] = .4 * trend_a + .4 * trend_b + .2 * ranking.context_with_population_distance
     ranking["score_context_priority"] = .25 * trend_a + .25 * trend_b + .5 * ranking.context_with_population_distance
     return ranking
+
+
+def screen_control_sets(ranking, count):
+    """Return the lowest-scoring eligible states for each ranking method."""
+    sets = {}
+    for scenario, score in SCREEN_SCORES.items():
+        selected = ranking.dropna(subset=[score]).sort_values([score, "state_name"]).index[:count].tolist()
+        if len(selected) != count:
+            raise ValueError(f"Fewer than {count} eligible controls for {scenario}")
+        sets[scenario] = selected
+    return sets
 
 
 def draw_pre_policy(outcomes, scenarios, treated, name, intervention, output):
@@ -77,17 +100,13 @@ def main():
     rates = {outcome: state_rates(panel, outcome, panel[flag]) for outcome, flag in ELIGIBILITY.items()}
     args.output.mkdir(parents=True, exist_ok=False)
     for treated, name, intervention in [("12", "Florida", 2010), ("53", "Washington", 2012)]:
-        baseline, ranking = select_controls(policies, context, rates, treated, intervention,
-                                            {"02", "11", "12", "53"}, 3)
+        _, ranking = select_controls(policies, context, rates, treated, intervention,
+                                     {"02", "11", "12", "53"}, 3)
         ranking = compare_screens(ranking, context, treated, intervention)
-        scenarios = {"PR #8 baseline": baseline}
-        for label, score in [("Add population", "score_with_population"),
-                             ("50% state context", "score_context_priority")]:
-            controls = ranking.dropna(subset=[score]).sort_values([score, "state_name"]).index[:3].tolist()
-            if len(controls) != 3:
-                raise ValueError(f"Fewer than three eligible {name} controls for {label}")
-            ranking[f"selected_{score}"] = ranking.index.isin(controls)
-            scenarios[label] = controls
+        sets = screen_control_sets(ranking, 3)
+        for scenario in ("add_population", "context_priority"):
+            ranking[f"selected_{SCREEN_SCORES[scenario]}"] = ranking.index.isin(sets[scenario])
+        scenarios = {SCREEN_LABELS[scenario]: states for scenario, states in sets.items()}
         for label, states in scenarios.items():
             print(f"{name} / {label}: {', '.join(ranking.loc[states, 'state_name'])}")
         ranking.to_csv(args.output / f"{name.lower()}_control_rankings.csv")
