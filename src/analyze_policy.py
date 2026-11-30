@@ -228,13 +228,8 @@ def draw(annual, name, intervention, path, pre_post=False):
     plt.close(fig)
 
 
-def run(root, output, treated, intervention, exclude, count):
-    panel, policies, context = read_inputs(root)
-    primary = {outcome: state_rates(panel, outcome, panel[flag]) for outcome, flag in ELIGIBILITY.items()}
-    controls, ranking = select_controls(policies, context, primary, treated, intervention, exclude, count)
-    sample = panel[panel.state_fips.isin([treated, *controls])].copy()
-    alternate = ranking.index[ranking.score.notna() & ranking.no_post_prescribing_adoption].tolist()[:count]
-    ranking["selected_no_post_prescribing_adoption"] = ranking.index.isin(alternate) & (len(alternate) == count)
+def policy_estimates(sample, primary, treated, controls, alternate, intervention):
+    """Calculate the state comparison and its original sensitivities from prepared rates."""
     annual = {outcome: comparison(table, treated, controls) for outcome, table in primary.items()}
     estimates = []
 
@@ -247,7 +242,7 @@ def run(root, output, treated, intervention, exclude, count):
         record(outcome, "include_transition_in_post", annual[outcome], include_transition=True)
         record(outcome, "first_full_post_year", annual[outcome], last_year=intervention + 1)
         record(outcome, "first_two_full_post_years", annual[outcome], last_year=intervention + 2)
-        if len(alternate) == count:
+        if alternate:
             record(outcome, "controls_with_no_post_prescribing_adoption", comparison(primary[outcome], treated, alternate))
         for fips in controls:
             rest = [state for state in controls if state != fips]
@@ -277,11 +272,24 @@ def run(root, output, treated, intervention, exclude, count):
         eligible = (sample.mortality_primary_eligible | bounds_eligible) & bounded[MORTALITY].notna()
         record(MORTALITY, f"conditional_did_{endpoint}", comparison(state_rates(bounded, MORTALITY, eligible), treated, controls))
 
+    return annual, pd.DataFrame(estimates)
+
+
+def run(root, output, treated, intervention, exclude, count):
+    panel, policies, context = read_inputs(root)
+    primary = {outcome: state_rates(panel, outcome, panel[flag]) for outcome, flag in ELIGIBILITY.items()}
+    controls, ranking = select_controls(policies, context, primary, treated, intervention, exclude, count)
+    sample = panel[panel.state_fips.isin([treated, *controls])].copy()
+    alternate = ranking.index[ranking.score.notna() & ranking.no_post_prescribing_adoption][:count].tolist()
+    if len(alternate) < count:
+        alternate = []
+    ranking["selected_no_post_prescribing_adoption"] = ranking.index.isin(alternate)
+    annual, estimates = policy_estimates(sample, primary, treated, controls, alternate, intervention)
     drug_results = drug_contrasts(root, sample, treated, controls, intervention)
     output.mkdir(parents=True, exist_ok=True)
     drug_results.to_csv(output / "drug_shipment_estimates.csv", index=False, float_format="%.8f")
     ranking.to_csv(output / "control_selection.csv", float_format="%.8f")
-    pd.DataFrame(estimates).to_csv(output / "estimates.csv", index=False, float_format="%.8f")
+    estimates.to_csv(output / "estimates.csv", index=False, float_format="%.8f")
     pd.concat(
         [table[table.state_fips.isin([treated, *controls])].assign(outcome=outcome)
          for outcome, table in primary.items()]
