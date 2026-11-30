@@ -33,6 +33,8 @@ The shaded bands represent one descriptive standard error on either side of the 
 
 The baseline screen excludes the two focal states, Alaska, and DC. Candidates need known policy coverage with no tracked adoption in the intervention year or the adjacent years, and no active pain-clinic law in the intervention year. Each candidate must have both outcomes in all ten years, at least 50% population coverage for each outcome in every pre-policy year, and the required pre-policy state context. The ranking weights similarity in pre-policy trajectories at 40% per outcome and state context at 20%. The baseline uses the three lowest-scoring eligible states, meeting the course minimum while keeping the comparison group small. [Policy definitions and source coverage](state_policy.md) · [SPPD replication files](https://github.com/SPPDindex/SPPD-State-Policy-Index)
 
+The [treatment and control design record](treatment_control_design.md) gives the frozen analysis windows and compares the pre-policy paths for both outcomes under the baseline and alternative control sets.
+
 The [generated policy history](../outputs/cross_state_analysis/control_policy_history.csv) shows annual active and adopted flags across five categories and preserves missing policy information. These are the tracked adoptions for the baseline controls.
 
 | Focal study | Control | Pre-policy adoptions | Post-policy adoptions |

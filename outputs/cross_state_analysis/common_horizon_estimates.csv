@@ -1,0 +1,25 @@
+treated_state,treated_fips,outcome,unit,intervention_year,control_fips,control_states,pre_window,post_years,pre_start_year,pre_end_year,post_start_year,post_end_year,estimate,pretrend_extrapolated_estimate
+Florida,12,base_weight_g_per_person,grams per resident,2010,"10, 42, 26","Delaware, Pennsylvania, Michigan",full_pre,1,2006,2009,2011,2011,-0.02058894,-0.16556467
+Florida,12,base_weight_g_per_person,grams per resident,2010,"10, 42, 26","Delaware, Pennsylvania, Michigan",full_pre,2,2006,2009,2011,2012,-0.10408097,-0.26976752
+Florida,12,base_weight_g_per_person,grams per resident,2010,"10, 42, 26","Delaware, Pennsylvania, Michigan",full_pre,3,2006,2009,2011,2013,-0.14414101,-0.33053837
+Florida,12,base_weight_g_per_person,grams per resident,2010,"10, 42, 26","Delaware, Pennsylvania, Michigan",last_three_pre,1,2007,2009,2011,2011,-0.03495433,-0.21632809
+Florida,12,base_weight_g_per_person,grams per resident,2010,"10, 42, 26","Delaware, Pennsylvania, Michigan",last_three_pre,2,2007,2009,2011,2012,-0.11844637,-0.33004908
+Florida,12,base_weight_g_per_person,grams per resident,2010,"10, 42, 26","Delaware, Pennsylvania, Michigan",last_three_pre,3,2007,2009,2011,2013,-0.15850640,-0.40033807
+Florida,12,deaths_unintentional_per_100k,"deaths per 100,000 residents",2010,"10, 42, 26","Delaware, Pennsylvania, Michigan",full_pre,1,2006,2009,2011,2011,-2.94521691,-2.84568441
+Florida,12,deaths_unintentional_per_100k,"deaths per 100,000 residents",2010,"10, 42, 26","Delaware, Pennsylvania, Michigan",full_pre,2,2006,2009,2011,2012,-3.82644823,-3.71269680
+Florida,12,deaths_unintentional_per_100k,"deaths per 100,000 residents",2010,"10, 42, 26","Delaware, Pennsylvania, Michigan",full_pre,3,2006,2009,2011,2013,-4.91202076,-4.78405040
+Florida,12,deaths_unintentional_per_100k,"deaths per 100,000 residents",2010,"10, 42, 26","Delaware, Pennsylvania, Michigan",last_three_pre,1,2007,2009,2011,2011,-3.00309685,-2.26889348
+Florida,12,deaths_unintentional_per_100k,"deaths per 100,000 residents",2010,"10, 42, 26","Delaware, Pennsylvania, Michigan",last_three_pre,2,2007,2009,2011,2012,-3.88432817,-3.02775757
+Florida,12,deaths_unintentional_per_100k,"deaths per 100,000 residents",2010,"10, 42, 26","Delaware, Pennsylvania, Michigan",last_three_pre,3,2007,2009,2011,2013,-4.96990070,-3.99096287
+Washington,53,base_weight_g_per_person,grams per resident,2012,"45, 23, 49","South Carolina, Maine, Utah",full_pre,1,2006,2011,2013,2013,-0.07702766,-0.00191422
+Washington,53,base_weight_g_per_person,grams per resident,2012,"45, 23, 49","South Carolina, Maine, Utah",full_pre,2,2006,2011,2013,2014,-0.07787592,0.00558346
+Washington,53,base_weight_g_per_person,grams per resident,2012,"45, 23, 49","South Carolina, Maine, Utah",full_pre,3,2006,2011,2013,2015,-0.07756396,0.01424135
+Washington,53,base_weight_g_per_person,grams per resident,2012,"45, 23, 49","South Carolina, Maine, Utah",last_three_pre,1,2009,2011,2013,2013,-0.05050772,0.03617438
+Washington,53,base_weight_g_per_person,grams per resident,2012,"45, 23, 49","South Carolina, Maine, Utah",last_three_pre,2,2009,2011,2013,2014,-0.05135599,0.04977314
+Washington,53,base_weight_g_per_person,grams per resident,2012,"45, 23, 49","South Carolina, Maine, Utah",last_three_pre,3,2009,2011,2013,2015,-0.05104403,0.06453211
+Washington,53,deaths_unintentional_per_100k,"deaths per 100,000 residents",2012,"45, 23, 49","South Carolina, Maine, Utah",full_pre,1,2006,2011,2013,2013,-1.86168811,0.27921421
+Washington,53,deaths_unintentional_per_100k,"deaths per 100,000 residents",2012,"45, 23, 49","South Carolina, Maine, Utah",full_pre,2,2006,2011,2013,2014,-3.18926709,-0.81048674
+Washington,53,deaths_unintentional_per_100k,"deaths per 100,000 residents",2012,"45, 23, 49","South Carolina, Maine, Utah",full_pre,3,2006,2011,2013,2015,-4.20087789,-1.58421950
+Washington,53,deaths_unintentional_per_100k,"deaths per 100,000 residents",2012,"45, 23, 49","South Carolina, Maine, Utah",last_three_pre,1,2009,2011,2013,2013,-0.98551048,-0.92553612
+Washington,53,deaths_unintentional_per_100k,"deaths per 100,000 residents",2012,"45, 23, 49","South Carolina, Maine, Utah",last_three_pre,2,2009,2011,2013,2014,-2.31308946,-2.24311938
+Washington,53,deaths_unintentional_per_100k,"deaths per 100,000 residents",2012,"45, 23, 49","South Carolina, Maine, Utah",last_three_pre,3,2009,2011,2013,2015,-3.32470026,-3.24473445

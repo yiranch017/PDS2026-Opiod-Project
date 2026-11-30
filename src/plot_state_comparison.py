@@ -171,3 +171,39 @@ def draw_prepolicy_gaps(pre, output):
     figure.supxlabel("Each treated-minus-control gap is centered on the last pre-policy year (year −1).", fontsize=8)
     figure.savefig(output, dpi=160)
     plt.close(figure)
+
+
+def draw_outcome_robustness(matrix, columns, rows, title, unit, note, output):
+    """Plot selected specifications, using separate marks for ranges and point estimates."""
+    figure, axis = plt.subplots(figsize=(10, 6.2), layout="constrained")
+    values = matrix.set_index("specification_id")
+    axis.axhspan(-.45, .45, color="#F3F5F6", zorder=0)
+    axis.axvline(0, color="#7A8189", linestyle=":", linewidth=1)
+    for offset, (state, (color, marker)) in zip((-.13, .13), STATE_STYLES.items()):
+        for position, (_, keys, style) in enumerate(rows):
+            estimates = values.loc[keys, columns[state]]
+            if estimates.isna().any():
+                continue
+            y = position + offset
+            if style == "point":
+                axis.scatter(estimates.iloc[0], y, color=color, marker=marker, s=42, zorder=3)
+            else:
+                endpoints = [estimates.min(), estimates.max()]
+                axis.hlines(y, *endpoints, colors=color, linestyles=style, linewidth=1.6, zorder=3)
+                axis.scatter(endpoints, [y, y], color=color, marker="|", s=36, zorder=4)
+    axis.set_yticks(range(len(rows)), [label for label, _, _ in rows])
+    axis.set_ylim(len(rows) - .5, -.5)
+    axis.set_xlabel(unit)
+    axis.xaxis.set_major_locator(MaxNLocator(nbins=7))
+    axis.margins(x=.07)
+    style_axis(axis, "x")
+    handles = [
+        Line2D([], [], label=state, color=color, marker=marker, markersize=5, linestyle="none")
+        for state, (color, marker) in STATE_STYLES.items()
+    ]
+    axis.legend(handles=handles, loc="lower center", bbox_to_anchor=(.5, 1.01),
+                ncol=2, frameon=False, borderaxespad=0)
+    figure.suptitle(title, fontweight="bold")
+    figure.supxlabel(note, fontsize=8)
+    figure.savefig(output, dpi=160)
+    plt.close(figure)

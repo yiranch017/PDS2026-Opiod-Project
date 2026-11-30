@@ -173,21 +173,27 @@ def policy_history(sets, ranking, policies, intervention):
     return pd.concat(frames, ignore_index=True)
 
 
+def study_control_sets(policies, context, rates, treated, intervention):
+    """Build the baseline and alternative sets on the same pre-policy score and screen."""
+    _, ranking = select_controls(policies, context, rates, treated, intervention, EXCLUDE, CONTROL_COUNT)
+    ranking = compare_screens(ranking, context, treated, intervention)
+    sets = screen_control_sets(ranking, CONTROL_COUNT)
+    alternate = ranking.index[ranking.score.notna() & ranking.no_post_prescribing_adoption][:CONTROL_COUNT].tolist()
+    if len(alternate) == CONTROL_COUNT:
+        sets[NO_POST_PRESCRIBING] = alternate
+    no_post_adoptions = controls_without_post_adoptions(ranking, policies, intervention)
+    if len(no_post_adoptions) == CONTROL_COUNT:
+        sets[NO_POST_POLICY] = no_post_adoptions
+    return sets, ranking
+
+
 def summarize(inputs, result_folders):
     panel, policies, context = read_inputs(inputs)
     rates = {outcome: state_rates(panel, outcome, panel[flag]) for outcome, flag in ELIGIBILITY.items()}
     estimates_by_state, robustness, pretrends, histories, trends = [], [], [], [], []
     for state, (treated, intervention) in STUDIES.items():
-        baseline, ranking = select_controls(policies, context, rates, treated, intervention, EXCLUDE, CONTROL_COUNT)
-        ranking = compare_screens(ranking, context, treated, intervention)
-        sets = screen_control_sets(ranking, CONTROL_COUNT)
-        alternate = ranking.index[ranking.score.notna() & ranking.no_post_prescribing_adoption][:CONTROL_COUNT].tolist()
-        if len(alternate) == CONTROL_COUNT:
-            sets[NO_POST_PRESCRIBING] = alternate
-        no_post_adoptions = controls_without_post_adoptions(ranking, policies, intervention)
-        if len(no_post_adoptions) == CONTROL_COUNT:
-            sets[NO_POST_POLICY] = no_post_adoptions
-        estimates, annual = read_results(result_folders[state], intervention, baseline, rates, treated)
+        sets, ranking = study_control_sets(policies, context, rates, treated, intervention)
+        estimates, annual = read_results(result_folders[state], intervention, sets["main"], rates, treated)
 
         robust = robustness_results(estimates, sets, ranking, rates, treated, intervention).assign(
             treated_state=state, treated_fips=treated,

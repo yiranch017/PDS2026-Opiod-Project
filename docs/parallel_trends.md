@@ -52,3 +52,5 @@ Washington's shipment estimate is especially sensitive because its sign depends 
 Standard DiD uses the average pre-policy gap as the counterfactual average post-policy gap. Trend extrapolation assumes the fitted linear pre-policy gap would continue through every post-policy year. The data cannot establish which counterfactual is closer to the truth. With one treated state per study, a few selected controls, and four or six pre-policy observations, the report emphasizes effect sizes, annual paths, and sensitivity instead of formal pretrend p-values. [Roth, *Pretest with Caution*](https://www.jonathandroth.com/assets/files/roth_pretrends_testing.pdf)
 
 Run `python src/compare_parallel_trends.py` from the repository root to regenerate the diagnostic tables and figures. Use the [README](../README.md#reproduce-the-parallel-trends-diagnostics) to locate the baseline inputs and reproduction commands.
+
+The [unified robustness analysis](unified_robustness.md) groups these findings with control, timing, and data-quality checks and records the exact specification for every estimate.

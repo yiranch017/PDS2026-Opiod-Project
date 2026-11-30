@@ -8,6 +8,8 @@ We examine changes in recorded opioid shipments and unintentional drug overdose 
 - **Washington** compares 2006–2011 with 2013–2015 (2012 is a transition year), using South Carolina, Maine, and Utah as initial controls. See the [Washington analysis and limitations](docs/washington_analysis.md).
 - **Team report** is in draft and incorporates both state analyses and their limitations.
 
+The [treatment and control design record](docs/treatment_control_design.md) specifies the baseline windows, eligibility screen, ranking weights, comparison states, and policy trade-offs.
+
 ## Reproduce the cross-state comparison
 
 After installing `requirements.txt`, run the same baseline pipeline for both states and then combine their results.
@@ -30,6 +32,17 @@ python src/compare_parallel_trends.py
 ```
 
 The command uses the prepared Parquet data and checks the saved baseline estimates and control selections before generating diagnostics for both outcomes in both states. It accepts the same `--inputs`, `--florida`, `--washington`, and `--output` options as the cross-state comparison. The [parallel-trends report](docs/parallel_trends.md) explains the policy-year alignment, pre-policy fits, individual and leave-one-out controls, and placebo windows.
+
+## Reproduce the unified robustness analysis
+
+```bash
+python src/cross_state_robustness.py
+python -m unittest discover -s tests -v
+```
+
+The command recomputes the four state-outcome comparisons and all checks from the prepared county and state inputs. It writes the [robustness matrix](outputs/cross_state_analysis/robustness_matrix.csv), detailed specifications, common horizons, placebo windows, event-time gaps, and separate figures for shipments and mortality. Pass `--inputs` to use a different prepared input directory and `--output` to generate the files separately. See the [robustness report](docs/unified_robustness.md) for the evidence and interpretation.
+
+Run `python src/audit_mortality_missingness.py` to check annual population coverage and independently reconcile the mortality estimates and conditional bounds. The [mortality missingness audit](docs/mortality_missingness_audit.md) includes commands to replay the analysis from the course mortality archive.
 
 ## Compare alternative control rankings
 
