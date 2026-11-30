@@ -6,7 +6,7 @@ We examine changes in recorded opioid shipments and unintentional drug overdose 
 
 - **Florida** uses Delaware, Pennsylvania, and Michigan as comparison states. The main analysis compares 2006–2009 with 2011–2015 and treats 2010 as a transition year. The [Florida policy memo](docs/florida_analysis.md) explains the results, pre-policy trends, and sensitivity checks.
 - **Washington** compares 2006–2011 with 2013–2015 (2012 is a transition year), using South Carolina, Maine, and Utah as initial controls. See the [Washington analysis and limitations](docs/washington_analysis.md).
-- **Team report** is in draft and incorporates both state analyses and their limitations.
+- **Team report**: the [working draft](docs/report_draft.md) brings together both state analyses, sensitivity checks, and the pre-post appendix.
 
 The [treatment and control design record](docs/treatment_control_design.md) specifies the baseline windows, eligibility screen, ranking weights, comparison states, and policy trade-offs.
 
