@@ -27,7 +27,7 @@ The analysis reuses the county policy panel, state policy history, state context
 
 **Pre-policy ranking.** The score for eligible states uses only pre-policy outcomes and context. It compares each year's change from 2006 for shipments and mortality (40% each) and average pre-policy unemployment, median household income, age 65+ share, and physician availability (20%). Average physician availability uses 2006–2008 because 2009 is missing for all states. Each feature is scaled by its standard deviation among eligible states. See the [full candidate ranking and adoption history](../outputs/florida_analysis/control_selection.csv).
 
-Only Missouri had no tracked adoption from 2006 through 2015. Delaware adopted two PDMP policies in 2012, a Good Samaritan law in 2013, and a naloxone access law in 2014. Pennsylvania adopted naloxone access and Good Samaritan laws in 2014, and Michigan adopted a naloxone access law in 2014. The policy screen covers five categories and can miss amendments, enforcement changes, and other policies. See the [state policy documentation](state_policy.md).
+Among eligible controls, only Missouri had no tracked adoption from 2006 through 2015. SPPD flags Delaware's PDMP access and mandate fields in 2012, its Good Samaritan law in 2013, and its naloxone access law in 2014. Pennsylvania adopted naloxone access and Good Samaritan laws in 2014, and Michigan adopted a naloxone access law in 2014. The policy screen covers five categories and can miss amendments, enforcement changes, and other policies. The [design record](treatment_control_design.md#annual-policy-history-and-the-cost-of-retaining-controls) documents the scope of Delaware's coded mandate and the policy sensitivity.
 
 ## How much confidence to place in the comparison
 
@@ -50,4 +50,4 @@ python src/analyze_policy.py --output outputs/florida_analysis
 
 The script also writes [annual rates and gaps relative to 2009](../outputs/florida_analysis/annual_trends.csv) and the [14-code shipment decomposition](../outputs/florida_analysis/drug_shipment_estimates.csv). The drug-specific estimates use the same county-year support as total shipments and sum to the total estimate. A missing drug record contributes zero recorded grams only within an eligible county-year with shipment data.
 
-The Washington analyst can use `--treated 53 --intervention 2012` and a separate output directory. Review Washington's policy-year treatment, comparison screen, and coverage before adopting the defaults. The Florida run leaves Washington's study decisions to its analyst.
+Use `--treated 53 --intervention 2012` and a separate output directory to reproduce the Washington baseline. The [shared design record](treatment_control_design.md) specifies both states' analysis windows, comparison sets, and eligibility rules.

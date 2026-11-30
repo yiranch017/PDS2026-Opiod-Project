@@ -8,6 +8,8 @@ We examine changes in recorded opioid shipments and unintentional drug overdose 
 - **Washington** compares 2006–2011 with 2013–2015 (2012 is a transition year), using South Carolina, Maine, and Utah as initial controls. See the [Washington analysis and limitations](docs/washington_analysis.md).
 - **Team report** is in draft and incorporates both state analyses and their limitations.
 
+The [treatment and control design record](docs/treatment_control_design.md) specifies the baseline windows, eligibility screen, ranking weights, comparison states, and policy trade-offs.
+
 ## Reproduce the cross-state comparison
 
 After installing `requirements.txt`, run the same baseline pipeline for both states and then combine their results.
