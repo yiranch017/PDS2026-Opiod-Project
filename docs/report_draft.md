@@ -51,7 +51,7 @@ A causal interpretation would require the selected controls to represent how the
 
 ## Changes in shipments and mortality
 
-![Annual shipment and mortality rates in the treated and comparison states](../outputs/cross_state_analysis/cross_state_did.png)
+![Annual shipment and mortality rates in the treated and comparison states](../outputs/proposal_figures/difference_in_differences.png)
 
 Figure 1. Annual outcome rates in Florida and Washington alongside their comparison-state averages. Shipments are measured in grams per resident and mortality in deaths per 100,000 residents of reporting counties. Open points mark transition years. The shaded bands show one descriptive standard error around annual rates; they are not confidence intervals for a policy effect.
 
@@ -146,14 +146,20 @@ Course mortality extract. (n.d.). *US_VitalStatistics.zip* [County-level overdos
 
 The pre-post comparison uses the same treated-state rates and calendar windows as the main analysis. Florida's period means decline by 0.060 grams per resident and 1.34 reported deaths per 100,000. Washington's shipment mean declines by 0.044 grams per resident, while its mortality mean rises by 0.13 deaths per 100,000. These changes summarize what happened within each state. The main DiD additionally accounts for the change in its selected comparison states.
 
-![Florida pre-post shipment and mortality trends](../outputs/florida_analysis/appendix_pre_post.png)
+![Florida pre-post shipment and mortality trends](../outputs/proposal_figures/florida_pre_post.png)
 
 Figure A1. Florida's annual outcome rates, with separate lines fitted before and after the intervention. The 2010 transition year is excluded from the fitted periods and period-average estimates. Shading shows descriptive annual variability.
 
-![Washington pre-post shipment and mortality trends](../outputs/washington_analysis/appendix_pre_post.png)
+![Washington pre-post shipment and mortality trends](../outputs/proposal_figures/washington_pre_post.png)
 
 Figure A2. Washington's annual outcome rates, with separate lines fitted before and after the intervention. The 2012 transition year is excluded from the fitted periods and period-average estimates. These fitted lines summarize the annual paths; the reported DiD estimates compare period means.
 
 ## Appendix B Analysis materials
+
+The [baseline results](../outputs/proposal_figures/baseline_results.csv) contain the values used in Table 2. The [sensitivity results](../outputs/proposal_figures/sensitivity_results.csv) include alternative controls, time windows, and outcome-specific checks. To regenerate both files, Figure 1, and the Appendix A figures from the prepared inputs, run the [Python script](../src/make_proposal_figures.py) from the repository root.
+
+```bash
+python src/make_proposal_figures.py
+```
 
 The [shared design record](treatment_control_design.md) documents control eligibility, ranking weights, and annual policy histories. The [robustness matrix](../outputs/cross_state_analysis/robustness_matrix.csv) and [specification details](../outputs/cross_state_analysis/robustness_details.csv) give all checks, exact analysis windows, and control sets. The [mortality audit](mortality_missingness_audit.md) reports annual population coverage and the common support of the conditional endpoints. Cleaning decisions, source checks, and reproduction commands are available in the [project repository](https://github.com/yiranch017/PDS2026-Opiod-Project).
