@@ -1,0 +1,21 @@
+specification_id,category,specification,analytical_risk,result_type,fl_shipment,wa_shipment,fl_mortality,wa_mortality
+main,Model specification,Baseline DiD,Reference specification,estimate,-0.18365440,-0.07756396,-6.26011322,-4.20087789
+pretrend_extrapolation,Model specification,Pretrend extrapolation,Persistent pre-policy gap trends,estimate,-0.41147340,0.01424135,-6.10370501,-1.58421950
+omit_rank_1,Control groups,Omit baseline control ranked 1,Influence of a single comparison state,estimate,-0.18273307,-0.04856636,-6.15775486,-5.64983095
+omit_rank_2,Control groups,Omit baseline control ranked 2,Influence of a single comparison state,estimate,-0.18573763,-0.10668306,-5.77074363,-3.86315901
+omit_rank_3,Control groups,Omit baseline control ranked 3,Influence of a single comparison state,estimate,-0.18249251,-0.07744247,-6.85184118,-3.08964372
+add_population,Control groups,Add population to control ranking,State size differences,estimate,-0.18365440,-0.07756396,-6.26011322,-4.20087789
+context_priority,Control groups,Give state context 50% weight,Sensitivity to how comparability is scored,estimate,-0.17802874,-0.11503805,-5.87230716,-3.84896607
+controls_with_no_post_prescribing_adoption,Control groups,Exclude later prescribing adoptions,Changes in prescribing policies among controls,estimate,-0.17818911,-0.07756396,-5.40958294,-4.20087789
+controls_with_no_post_tracked_adoption,Control groups,Exclude later adoptions in five tracked categories,Concurrent prescribing or overdose-response policies among controls,estimate,-0.16006535,-0.09492673,-4.18019394,-2.32457992
+first_full_post_year,Time windows,First full post-policy year,Timing of changes after the rollout,estimate,-0.02058894,-0.07702766,-2.94521691,-1.86168811
+first_three_full_post_years,Time windows,First three full post-policy years,Unequal follow-up length,estimate,-0.14414101,-0.07756396,-4.91202076,-4.20087789
+last_three_pre_full_post,Time windows,Last three pre-policy years with full follow-up,Sensitivity to the pre-policy reference period,estimate,-0.19801979,-0.05104403,-6.31799316,-3.32470026
+matched_three_pre_and_post,Time windows,Three pre-policy and three post-policy years,Unequal pre-policy and post-policy window lengths,estimate,-0.15850640,-0.05104403,-4.96990070,-3.32470026
+include_transition_in_post,Time windows,Include transition year in follow-up,Timing of initial policy exposure,estimate,-0.12254596,-0.07883485,-5.34711462,-3.60741502
+latest_placebo,Time windows,Latest pre-policy placebo,Similar gap changes before the intervention,placebo,0.08073581,-0.05631143,-0.16632574,-1.15238815
+placebo_real_benchmark,Time windows,Real two-year benchmark for the placebo,Unequal window lengths when comparing real and placebo values,benchmark,-0.14444888,-0.03751300,-3.74328536,-2.06657138
+complete_counties,Data quality,Counties eligible in every year,Changing county coverage,estimate,-0.18348602,-0.07760446,-6.17269950,-4.72386909
+conditional_did_low,Data quality,Conditional mortality bound: lower,Unknown counts in eligible absent mortality records,bound_lower,,,-10.37127445,-13.55704726
+conditional_did_high,Data quality,Conditional mortality bound: upper,Unknown counts in eligible absent mortality records,bound_upper,,,-1.61343513,6.38494015
+exclude_flagged_shipments,Data quality,Exclude flagged shipment county-years,Influence of unusually large or concentrated shipments,estimate,-0.07179921,-0.06364146,,

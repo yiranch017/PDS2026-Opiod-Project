@@ -15,3 +15,7 @@ outputs/*
 !outputs/washington_analysis/
 outputs/washington_analysis/washington_*
 !outputs/cross_state_analysis/
+!outputs/report_revision/
+
+# Temporary Word lock files
+~$*.docx

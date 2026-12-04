@@ -1,0 +1,17 @@
+series,period,first_year,last_year,n_years,intercept_at_rollout,annual_slope,study,outcome,intervention_year
+treated,pre,2006,2009,4,0.8370192824,0.0955640362,Florida,base_weight_g_per_person,2010
+treated,post,2011,2015,5,0.7672614411,-0.0765332927,Florida,base_weight_g_per_person,2010
+controls,pre,2006,2009,4,0.6125200369,0.0541423997,Florida,base_weight_g_per_person,2010
+controls,post,2011,2015,5,0.6808911510,-0.0268401137,Florida,base_weight_g_per_person,2010
+treated,pre,2006,2009,4,14.7480260098,0.6216215099,Florida,deaths_unintentional_per_100k,2010
+treated,post,2011,2015,5,11.1923314356,0.2199289355,Florida,deaths_unintentional_per_100k,2010
+controls,pre,2006,2009,4,12.6129115663,0.6500593674,Florida,deaths_unintentional_per_100k,2010
+controls,post,2011,2015,5,10.9870770361,1.6396484474,Florida,deaths_unintentional_per_100k,2010
+treated,pre,2006,2011,6,0.4966423589,0.0067653331,Washington,base_weight_g_per_person,2012
+treated,post,2013,2015,3,0.4459567002,-0.0086153931,Washington,base_weight_g_per_person,2012
+controls,pre,2006,2011,6,0.5493024121,0.0234572089,Washington,base_weight_g_per_person,2012
+controls,post,2013,2015,3,0.5178467638,-0.0086591997,Washington,base_weight_g_per_person,2012
+treated,pre,2006,2011,6,11.2707470123,-0.1588878198,Washington,deaths_unintentional_per_100k,2012
+treated,post,2013,2015,3,10.9028265411,0.5268419577,Washington,deaths_unintentional_per_100k,2012
+controls,pre,2006,2011,6,11.2501671137,0.3168682517,Washington,deaths_unintentional_per_100k,2012
+controls,post,2013,2015,3,9.0555669055,2.7080476480,Washington,deaths_unintentional_per_100k,2012
