@@ -1,6 +1,6 @@
 # Opioid Prescribing Policy in Florida and Washington
 
-An IDS 720 Practical Data Science project for state health department overdose prevention and surveillance teams. We use 2006–2015 county-year data to examine how recorded opioid shipments and unintentional drug overdose mortality changed around Florida’s prescribing and enforcement reforms beginning in 2010 and Washington state’s 2012 chronic pain prescribing rules.
+An IDS 720 Practical Data Science project for state health department policy directors advising on prescribing restrictions. We use 2006–2015 county-year data to examine how recorded opioid shipments and unintentional drug overdose mortality changed around Florida’s prescribing and enforcement reforms beginning in 2010 and Washington state’s 2012 chronic pain prescribing rules.
 
 ## Findings
 
@@ -20,7 +20,7 @@ These difference-in-differences (DiD) estimates describe relative changes around
 
 ## Analysis and report status
 
-Both state analyses, the cross-state comparison, the parallel-trends diagnostics, the unified robustness analysis, and the mortality missingness audit are available on `main`. The integrated course report is a working draft on the report branch. [Integrated report draft (PDF)](https://github.com/yiranch017/PDS2026-Opiod-Project/blob/docs/integrated-report-draft/docs/integrated_report/IDS720_Opioid_Policy_v1.pdf)
+Both state analyses, the cross-state comparison, the parallel-trends diagnostics, the unified robustness analysis, and the mortality missingness audit are available on `main`. The revised integrated report is available as an [editable Word draft](docs/integrated_report/IDS720_Opioid_Policy.docx), a [PDF](docs/integrated_report/IDS720_Opioid_Policy.pdf), and [Markdown source](docs/integrated_report/report.md). It explains the policy question, comparison-state choices, mortality missingness, and sensitivity results; its main figures include separate fitted pre-policy and post-policy lines. [Report files and build instructions](docs/integrated_report/README.md).
 
 | Resource | What it covers |
 | --- | --- |
