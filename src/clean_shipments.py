@@ -169,6 +169,7 @@ def clean(args):
             if shipments.duplicated(KEYS).any():
                 raise ValueError("Duplicate source aggregate keys")
             labels = pd.read_csv(args.shipments.parent / "drug_labels.csv", dtype={"drug_code": "string"})
+            # Use the most frequent source label per drug code and retain disagreements for review.
             canonical = labels.sort_values(["source_records", "drug_name"], ascending=[False, True]).drop_duplicates("drug_code")
             canonical = canonical[["drug_code", "drug_name"]].rename(columns={"drug_name": "canonical_drug_name"})
             label_review = labels.merge(canonical, on="drug_code", validate="many_to_one")
@@ -207,6 +208,7 @@ def clean(args):
             )
             matched.to_parquet(output / "shipments_by_buyer_type_fips.parquet", index=False)
             by_drug, county_year = summarize_main(matched)
+            # Preserve reference county-years with no matched shipments to audit coverage.
             panel = reference.drop(columns="county_key").merge(
                 county_year, on=["county_fips", "year"], how="left", validate="one_to_one"
             )
@@ -218,6 +220,7 @@ def clean(args):
             review.sort_values("base_weight_g", ascending=False).to_csv(output / "large_shipments_review.csv", index=False)
             direct = matched.buyer_group.isin(["pharmacy", "practitioner"])
             main_source = matched[direct & matched.county_fips.notna()]
+            # Reconcile both the input stream and the retained direct-buyer totals.
             source_records = int(shipments.shipment_records.sum())
             main_records = int(main_source.shipment_records.sum())
             if source_records != source_audit["aggregate_records"]:

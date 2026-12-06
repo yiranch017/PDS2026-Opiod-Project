@@ -40,6 +40,7 @@ def prepare_mortality(zip_path):
                     raw_deaths = str(row.get("Deaths") or "").strip()
                     if not raw_deaths:
                         raise ValueError(f"Missing deaths in {name}: {fips}, {cause}")
+                    # Preserve the source's explicit missing marker as a null count.
                     if raw_deaths == "Missing":
                         deaths = None
                     else:
@@ -55,6 +56,7 @@ def prepare_mortality(zip_path):
     if (raw.deaths.dropna() < 10).any():
         raise ValueError("Source contains a count below the documented suppression threshold")
 
+    # Retain county-years present in the export even if none of D1-D4 is reported.
     base = raw[["county_fips", "year", "county"]].drop_duplicates(["county_fips", "year"])
     if raw.groupby(["county_fips", "year"]).county.nunique().gt(1).any():
         raise ValueError("Conflicting county names for a county-year")
@@ -66,6 +68,7 @@ def prepare_mortality(zip_path):
     columns = [f"deaths_{label}" for label in CAUSES.values()]
     explicit_missing = raw.loc[raw.deaths.isna(), ["county_fips", "year", "cause"]]
     keys = pd.MultiIndex.from_frame(result[["county_fips", "year"]])
+    # Track explicit missing entries separately from cause rows absent from the export.
     coverage = []
     for cause, column in zip(CAUSES, columns):
         result[column] = result[column].astype("Int64")
