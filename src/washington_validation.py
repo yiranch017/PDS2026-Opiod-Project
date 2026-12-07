@@ -2,7 +2,7 @@ import numpy as np
 
 
 def validate_washington(annual, controls, rates):
-    #check the intervention year and selected states
+    # Confirm that the event-year axis is centered on the 2012 intervention.
     if not (annual["event_year"] == annual["year"] - 2012).all():
         raise ValueError("Expected Washington intervention year 2012")
 
@@ -11,7 +11,7 @@ def validate_washington(annual, controls, rates):
     if len(selected) != 3 or "53" in selected:
         raise ValueError("Invalid Washington comparison states")
 
-    #check the rates against washington and the selected controls
+    # Compare reported rates and gaps with Washington and its selected controls.
     for outcome, group in annual.groupby("outcome"):
         table = rates[outcome].pivot(
             index="year", columns="state_fips", values="rate"
@@ -27,7 +27,7 @@ def validate_washington(annual, controls, rates):
         ):
             raise ValueError("Inputs do not match Washington or its selected controls")
 
-        #check the last pre policy year
+        # Confirm that annual gap changes use 2011 as their reference.
         baseline = group.loc[group["year"] == 2011, "gap"]
         if len(baseline) != 1 or not np.allclose(
             group["gap_change_vs_last_pre"],

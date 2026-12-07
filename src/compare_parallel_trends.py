@@ -112,6 +112,7 @@ def summarize(inputs, result_folders):
             annual = comparison(table, treated, controls)
             pre = annual.loc[:intervention - 1, "gap"]
             metrics, trend = gap_diagnostics(pre, intervention)
+            # Compare both states over the same number of years before their interventions.
             matched_metrics, _ = gap_diagnostics(pre.iloc[-4:], intervention)
             estimates = estimate_columns(annual, intervention)
             summaries.append({
