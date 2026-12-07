@@ -1,0 +1,11 @@
+study,scenario,control_states,control_fips
+Florida,main,"Delaware, Pennsylvania, Michigan","10, 42, 26"
+Florida,add_population,"Delaware, Pennsylvania, Michigan","10, 42, 26"
+Florida,context_priority,"Pennsylvania, Delaware, Arizona","42, 10, 04"
+Florida,controls_with_no_post_prescribing_adoption,"Pennsylvania, Michigan, Arizona","42, 26, 04"
+Florida,controls_with_no_post_tracked_adoption,"Arizona, New Mexico, Missouri","04, 35, 29"
+Washington,main,"South Carolina, Maine, Utah","45, 23, 49"
+Washington,add_population,"South Carolina, Maine, Utah","45, 23, 49"
+Washington,context_priority,"Missouri, South Carolina, Utah","29, 45, 49"
+Washington,controls_with_no_post_prescribing_adoption,"South Carolina, Maine, Utah","45, 23, 49"
+Washington,controls_with_no_post_tracked_adoption,"Missouri, Arizona, New Mexico","29, 04, 35"
