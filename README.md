@@ -22,6 +22,18 @@ Each baseline estimate subtracts the change in the comparison-state average from
 - **Florida’s reported mortality declined relative to its comparisons across the tested missing-count scenarios.** The state’s period-average rate fell by 1.34 deaths per 100,000 while the comparison average rose by 4.92. Florida’s own rate rebounded after 2013. Its estimated shipment decline was substantially smaller when flagged county-years were excluded. [Florida analysis](docs/florida_analysis.md) · [Annual rates](outputs/florida_analysis/annual_trends.csv)
 - **Washington’s reported mortality rose slightly while its comparison average rose faster.** The state’s rate rose by 0.13 deaths per 100,000 versus 4.33 in the comparisons. Its mortality result can change direction under the missing-count scenarios, and its shipment result reverses when the earlier shipment gap trend is extended. Washington’s 2007 dosing guidance also falls within the baseline pre-policy period for the 2012 rules. [Washington analysis](docs/washington_analysis.md) · [Annual rates](outputs/washington_analysis/annual_trends.csv)
 
+### Unintentional drug overdose mortality
+
+![Florida’s reported overdose mortality falls and then rebounds. Washington’s comparison-state average rises faster than Washington’s rate.](docs/figures/mortality-comparison.svg)
+
+Separate pre- and post-policy lines show fitted trends, with bands of ±1 standard error of the fitted mean.
+
+### Recorded opioid shipments
+
+![Recorded opioid shipments fall after the rollout in both Florida and Washington. Dashed lines and square markers identify their comparison groups.](docs/figures/shipments-comparison.svg)
+
+Lines connect annual shipment rates within each period. Bands show ±1 descriptive standard error. In both figures, open markers show rollout years excluded from the baseline estimates.
+
 [Annual comparison figure](outputs/cross_state_analysis/cross_state_did.png) · [Shipment sensitivity figure](outputs/cross_state_analysis/shipment_robustness.png) · [Mortality sensitivity figure](outputs/cross_state_analysis/mortality_robustness.png)
 
 ## Policy implications
