@@ -19,6 +19,60 @@ For Florida, 2010 marks the start of a multi-year package of registration, enfor
 4. Rank eligible states with **40% shipment trajectory distance, 40% mortality trajectory distance, and 20% state context distance**. Outcome distances use changes from 2006 for each subsequent pre-policy year. Context distances use pre-policy averages. The component distances are root mean squares of differences from the treated state after scaling each feature by its standard deviation among eligible controls. The ranking uses pre-policy outcomes and context. Full-period availability is an eligibility rule.
 5. Select the three lowest scores, breaking ties alphabetically by state name. The rule yields 15 eligible candidates for Florida and nine for Washington in the prepared data. Population weights apply within state-years. The DiD uses equal weights across the three controls and across years within each period. These weights serve different purposes from the ranking weights. [Florida ranking](../outputs/florida_analysis/control_selection.csv) · [Washington ranking](../outputs/washington_analysis/control_selection.csv)
 
+Matching on shipment trajectories helps approximate how recorded legal supply would have evolved without the focal reform. Matching on mortality trajectories supports the DiD assumption of parallel changes in overdose death rates absent reform. The state context features supplement those trajectories. Unemployment and income capture economic conditions linked to overdose risk, age composition can affect chronic pain and prescription opioid use, and physician density approximates access to prescribers. [Hollingsworth et al. (2017)](https://pubmed.ncbi.nlm.nih.gov/29128677/) · [Frenk et al. (2015)](https://www.cdc.gov/nchs/products/databriefs/db189.htm) · [Guy et al. (2017)](https://www.cdc.gov/mmwr/volumes/66/wr/mm6626a4.htm)
+
+## Why three comparison states?
+
+Three meets the project minimum. We checked whether a larger comparison group better tracked the focal state by rerunning both studies with the top four and top five eligible states. Each group uses the same 40/40/20 ranking and equal state weights, with the same controls for both outcomes. The groups are nested, so the only change is how many ranked states enter the comparison average.
+
+Pre-policy deviation is the root mean square change in the treated-minus-control gap from its 2006 value, including 2006. Lower values mean the observed gap was more stable. Shipment values are in grams per resident and mortality values are in deaths per 100,000 residents.
+
+| Study | Controls | State added at this step | Shipment deviation | Mortality deviation | Shipment DiD | Mortality DiD |
+| --- | ---: | --- | ---: | ---: | ---: | ---: |
+| Florida | 3 | Baseline | 0.0664 | 0.269 | −0.184 | −6.26 |
+| Florida | 4 | Arizona | 0.0728 | 0.478 | −0.180 | −5.67 |
+| Florida | 5 | New Mexico | 0.0767 | 0.634 | −0.171 | −5.17 |
+| Washington | 3 | Baseline | 0.0410 | 1.330 | −0.078 | −4.20 |
+| Washington | 4 | Missouri | 0.0439 | 1.578 | −0.091 | −4.11 |
+| Washington | 5 | New Hampshire | 0.0449 | 1.487 | −0.088 | −5.45 |
+
+Both larger groups had worse observed pre-policy fit for both outcomes in both studies. All six unadjusted DiD comparisons for each outcome retain a negative sign, with some variation in magnitude. This supports using three as the baseline among the group sizes checked. The estimates use the same pre-policy observations for matching and fit assessment, so the fit comparison is descriptive.
+
+Run from the repository root with the prepared inputs and project dependencies to reproduce the table:
+
+```bash
+python - <<'PY'
+from pathlib import Path
+
+import numpy as np
+
+from src.analyze_policy import (
+    ELIGIBILITY, comparison, contrasts, read_inputs, select_controls, state_rates,
+)
+
+panel, policies, context = read_inputs(Path("outputs"))
+rates = {
+    outcome: state_rates(panel, outcome, panel[eligibility])
+    for outcome, eligibility in ELIGIBILITY.items()
+}
+excluded = {"02", "11", "12", "53"}
+
+for study, treated, intervention in (("Florida", "12", 2010), ("Washington", "53", 2012)):
+    for count in (3, 4, 5):
+        controls, ranking = select_controls(
+            policies, context, rates, treated, intervention, excluded, count
+        )
+        names = ", ".join(ranking.loc[controls, "state_name"])
+        print(f"{study}, {count} controls: {names}")
+        for outcome, table in rates.items():
+            annual = comparison(table, treated, controls)
+            pre_gap = annual.loc[:intervention - 1, "gap"]
+            deviation = np.sqrt(np.mean((pre_gap - pre_gap.loc[2006]) ** 2))
+            did = contrasts(annual, intervention)["did"]
+            print(f"  {outcome}: pre-policy deviation={deviation:.4f}, DiD={did:.4f}")
+PY
+```
+
 ## Review shipments and mortality separately
 
 | Study | Baseline control | Minimum pre-policy shipment coverage | Minimum pre-policy mortality coverage | Shipment gap slope per year | Mortality gap slope per year |
