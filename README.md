@@ -32,7 +32,7 @@ Separate pre- and post-policy lines show fitted trends, with bands of ±1 standa
 
 ![Recorded opioid shipments fall after the rollout in both Florida and Washington. Dashed lines and square markers identify their comparison groups.](docs/figures/shipments-comparison.svg)
 
-Lines connect annual shipment rates within each period. Bands show ±1 descriptive standard error. In both figures, open markers show rollout years excluded from the baseline estimates.
+Markers show observed annual shipment rates. Lines show separate pre- and post-policy ordinary least squares fits for each focal state and its comparison-state average. Bands show ±1 standard error of the fitted mean. In both figures, open markers show rollout years excluded from the fits and baseline estimates. [Report figure (PDF)](docs/figures/shipments-comparison-ols.pdf)
 
 [Annual comparison figure](outputs/cross_state_analysis/cross_state_did.png) · [Shipment sensitivity figure](outputs/cross_state_analysis/shipment_robustness.png) · [Mortality sensitivity figure](outputs/cross_state_analysis/mortality_robustness.png)
 
@@ -89,6 +89,9 @@ python src/analyze_policy.py --treated 53 --intervention 2012 --output "$run_dir
 python src/compare_state_results.py \
   --florida "$run_dir/florida" --washington "$run_dir/washington" \
   --output "$run_dir/cross_state"
+python src/plot_shipment_report.py \
+  --florida "$run_dir/florida" --washington "$run_dir/washington" \
+  --output "$run_dir/report_figures"
 ```
 
 [Florida outputs](outputs/florida_analysis) · [Washington outputs](outputs/washington_analysis) · [Cross-state outputs](outputs/cross_state_analysis)
